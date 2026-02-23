@@ -236,11 +236,11 @@ function SkillCard({
 
 // --- EXPLORATION NETWORK GRAPH ---
 const EXPLORATION_NODES = [
-  { id: "magang", label: "Magang Presales", tooltip: "Learning the art of translating complex security into client value.", angle: -54 },
-  { id: "awang", label: "CASE FILE: AWANG-AI", tooltip: "My first deep dive into Graph Neural Networks for real-world AML detection.", angle: 18 },
-  { id: "sales", label: "CASE FILE: AI Sales Intelligence", tooltip: "Discovering how AI can predict and optimize B2B sales pipelines.", angle: 90 },
-  { id: "product", label: "Jr Product Solution", tooltip: "Stepping into product thinking — bridging users, tech, and business.", angle: 162 },
-  { id: "security", label: "AI Security Explorations", tooltip: "Exploring how autonomous agents can defend enterprise networks.", angle: 234 },
+  { id: "awang", label: "AWANG-AI\n(OJK 2nd Place)", tooltip: "AWANG-AI: 2nd Place National OJK \u2014 Engineered ensemble Graph Neural Network (GNN) + XAI (SHAP & LIME) to drastically reduce false positives in AML & fraud detection for financial institutions. Delivered transparent, auditable insights that meet strict regulatory standards.", angle: -90, size: "lg" as const },
+  { id: "magang", label: "Presales Engineer\nIntern @ Alfa Siber", tooltip: "Learned to translate complex cybersecurity architectures into compelling client proposals using SOCRadar & Stellar Cyber intelligence.", angle: -18, size: "md" as const },
+  { id: "product", label: "Jr Product Solution\n@ Media Telkom", tooltip: "Bridging SD-WAN, SASE, and MDR solutions with real enterprise pain points at Media Telekomunikasi Mandiri.", angle: 54, size: "md" as const },
+  { id: "security", label: "AI Security\nExplorations (GNN+XAI)", tooltip: "Exploring how Graph Neural Networks and Explainable AI can build autonomous, transparent threat detection systems.", angle: 162, size: "sm" as const },
+  { id: "sase", label: "SASE & MDR\nArchitecture", tooltip: "Studying modern Secure Access Service Edge and Managed Detection & Response frameworks for enterprise-scale defense.", angle: 234, size: "sm" as const },
 ]
 
 function ExplorationGraph() {
@@ -255,26 +255,52 @@ function ExplorationGraph() {
 
   return (
     <div className="relative w-full max-w-[600px] mx-auto aspect-square">
-      {/* SVG connecting lines */}
+      {/* SVG connecting lines with data-flow pulse */}
       <svg className="absolute inset-0 w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">
-        {EXPLORATION_NODES.map((node) => {
+        <defs>
+          <linearGradient id="lineGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#00f0ff" stopOpacity="0.4" />
+            <stop offset="100%" stopColor="#a855f7" stopOpacity="0.2" />
+          </linearGradient>
+        </defs>
+        {EXPLORATION_NODES.map((node, idx) => {
           const rad = (node.angle * Math.PI) / 180
           const nx = centerX + radius * Math.cos(rad)
           const ny = centerY + radius * Math.sin(rad)
           return (
-            <motion.line
-              key={node.id}
-              x1={centerX}
-              y1={centerY}
-              x2={nx}
-              y2={ny}
-              stroke={hoveredNode === node.id ? "#a855f7" : "#1a1a2e"}
-              strokeWidth={hoveredNode === node.id ? 0.4 : 0.2}
-              strokeDasharray="1 1"
-              initial={{ pathLength: 0 }}
-              animate={isMounted ? { pathLength: 1 } : {}}
-              transition={{ duration: 1.5, delay: 0.5 }}
-            />
+            <g key={node.id}>
+              <motion.line
+                x1={centerX}
+                y1={centerY}
+                x2={nx}
+                y2={ny}
+                stroke={hoveredNode === node.id ? "#a855f7" : "#1a1a2e"}
+                strokeWidth={hoveredNode === node.id ? 0.5 : 0.2}
+                strokeDasharray="1.5 1"
+                initial={{ pathLength: 0 }}
+                animate={isMounted ? { pathLength: 1 } : {}}
+                transition={{ duration: 1.5, delay: 0.5 + idx * 0.1 }}
+              />
+              {/* Data flow pulse dot */}
+              {isMounted && (
+                <motion.circle
+                  r="0.6"
+                  fill="#00f0ff"
+                  initial={{ opacity: 0 }}
+                  animate={{
+                    cx: [centerX, nx],
+                    cy: [centerY, ny],
+                    opacity: [0, 0.8, 0],
+                  }}
+                  transition={{
+                    repeat: Infinity,
+                    duration: 3 + idx * 0.5,
+                    delay: 2 + idx * 0.6,
+                    ease: "easeInOut",
+                  }}
+                />
+              )}
+            </g>
           )
         })}
       </svg>
@@ -308,6 +334,17 @@ function ExplorationGraph() {
         const left = centerX + radius * Math.cos(rad)
         const top = centerY + radius * Math.sin(rad)
 
+        const sizeClasses = {
+          lg: "w-24 h-24 md:w-32 md:h-32",
+          md: "w-20 h-20 md:w-24 md:h-24",
+          sm: "w-16 h-16 md:w-20 md:h-20",
+        }
+        const textSize = {
+          lg: "text-[8px] md:text-[10px]",
+          md: "text-[7px] md:text-[9px]",
+          sm: "text-[6px] md:text-[8px]",
+        }
+
         return (
           <motion.div
             key={node.id}
@@ -324,11 +361,20 @@ function ExplorationGraph() {
               className="relative cursor-default group"
             >
               <div className={`
-                w-20 h-20 md:w-24 md:h-24 rounded-full flex items-center justify-center
+                ${sizeClasses[node.size]} rounded-full flex items-center justify-center
                 bg-[#0a0a0a]/80 backdrop-blur-md border transition-all duration-500
-                ${hoveredNode === node.id ? "border-[#a855f7]/60 shadow-[0_0_25px_rgba(168,85,247,0.2)]" : "border-[#1a1a2e]"}
+                ${hoveredNode === node.id
+                  ? node.id === "awang"
+                    ? "border-[#00f0ff]/60 shadow-[0_0_30px_rgba(0,240,255,0.25)]"
+                    : "border-[#a855f7]/60 shadow-[0_0_25px_rgba(168,85,247,0.2)]"
+                  : "border-[#1a1a2e]"
+                }
               `}>
-                <span className="text-[8px] md:text-[9px] font-mono text-center leading-tight px-2 text-[#888] group-hover:text-[#a855f7] transition-colors duration-300 select-none">
+                <span className={`${textSize[node.size]} font-mono text-center leading-tight px-2 whitespace-pre-line transition-colors duration-300 select-none ${
+                  hoveredNode === node.id
+                    ? node.id === "awang" ? "text-[#00f0ff]" : "text-[#a855f7]"
+                    : "text-[#888]"
+                }`}>
                   {node.label}
                 </span>
               </div>
@@ -341,7 +387,11 @@ function ExplorationGraph() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 8 }}
                     transition={{ duration: 0.2 }}
-                    className="absolute top-full mt-3 left-1/2 -translate-x-1/2 w-48 md:w-56 px-4 py-3 bg-[#0a0a0a]/95 backdrop-blur-xl border border-[#a855f7]/30 rounded-lg shadow-[0_0_20px_rgba(168,85,247,0.1)] z-50"
+                    className={`absolute top-full mt-3 left-1/2 -translate-x-1/2 px-4 py-3 bg-[#0a0a0a]/95 backdrop-blur-xl border rounded-lg z-50 ${
+                      node.id === "awang"
+                        ? "w-64 md:w-80 border-[#00f0ff]/30 shadow-[0_0_20px_rgba(0,240,255,0.1)]"
+                        : "w-48 md:w-56 border-[#a855f7]/30 shadow-[0_0_20px_rgba(168,85,247,0.1)]"
+                    }`}
                   >
                     <p className="text-[10px] md:text-[11px] text-[#999] leading-relaxed text-center italic">
                       {node.tooltip}
@@ -360,28 +410,28 @@ function ExplorationGraph() {
 // --- LEARNING STREAM ---
 const LEARNING_CARDS = [
   {
-    title: "Key takeaway from Presales Magang",
-    body: "The best solution isn't the most technically impressive — it's the one that speaks the client's language. Listening first, architecting second.",
+    title: "Key takeaway from Presales Magang @ Alfa Siber",
+    body: "Data-driven proposals win deals. Replaced gut feeling with SOCRadar & Stellar Cyber intelligence \u2014 win rate increased significantly.",
     color: "#00f0ff",
   },
   {
-    title: "What I built in CASE FILE: AWANG-AI",
-    body: "A three-phase GNN framework that reduced false positives by 85% for financial crime detection. My first taste of AI solving real-world problems at scale.",
+    title: "What I built in AWANG-AI",
+    body: "My proudest achievement so far: Built a three-phase ensemble Graph Neural Network framework that cut false positives in traditional Anti-Money Laundering systems. Integrated SHAP & LIME Explainable AI for full transparency and regulatory compliance. Won 2nd Place nationally in the OJK competition \u2014 my first real experience turning complex financial data into actionable risk control.",
     color: "#a855f7",
   },
   {
     title: "Insight from AI Sales Intelligence",
-    body: "Data-driven selling is transformative. Watched win rates climb 140% by replacing gut feeling with predictive models. Numbers don't lie.",
+    body: "Numbers don't lie. Predictive models turned client conversations into precise security architectures.",
     color: "#ff00aa",
   },
   {
     title: "Currently exploring as Jr Product Solution",
-    body: "Bridging the gap between what engineers build and what users actually need. Every feature should answer a real problem, not just look impressive.",
+    body: "Bridging technical SD-WAN/SASE/MDR solutions with real client pain points at Media Telekomunikasi Mandiri.",
     color: "#39ff14",
   },
   {
     title: "Latest Macan Way reflection",
-    body: "Silence isn't inaction — it's observation. The best architects listen to the system before they redesign it. Patience is a strategic advantage.",
+    body: "Silence isn't inaction \u2014 it's observation. The best architects listen to the system before they redesign it.",
     color: "#00f0ff",
   },
 ]
