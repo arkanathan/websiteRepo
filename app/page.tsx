@@ -234,6 +234,206 @@ function SkillCard({
   )
 }
 
+// --- EXPLORATION NETWORK GRAPH ---
+const EXPLORATION_NODES = [
+  { id: "magang", label: "Magang Presales", tooltip: "Learning the art of translating complex security into client value.", angle: -54 },
+  { id: "awang", label: "CASE FILE: AWANG-AI", tooltip: "My first deep dive into Graph Neural Networks for real-world AML detection.", angle: 18 },
+  { id: "sales", label: "CASE FILE: AI Sales Intelligence", tooltip: "Discovering how AI can predict and optimize B2B sales pipelines.", angle: 90 },
+  { id: "product", label: "Jr Product Solution", tooltip: "Stepping into product thinking — bridging users, tech, and business.", angle: 162 },
+  { id: "security", label: "AI Security Explorations", tooltip: "Exploring how autonomous agents can defend enterprise networks.", angle: 234 },
+]
+
+function ExplorationGraph() {
+  const [hoveredNode, setHoveredNode] = useState<string | null>(null)
+  const [isMounted, setIsMounted] = useState(false)
+
+  useEffect(() => { setIsMounted(true) }, [])
+
+  const centerX = 50
+  const centerY = 50
+  const radius = 36
+
+  return (
+    <div className="relative w-full max-w-[600px] mx-auto aspect-square">
+      {/* SVG connecting lines */}
+      <svg className="absolute inset-0 w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">
+        {EXPLORATION_NODES.map((node) => {
+          const rad = (node.angle * Math.PI) / 180
+          const nx = centerX + radius * Math.cos(rad)
+          const ny = centerY + radius * Math.sin(rad)
+          return (
+            <motion.line
+              key={node.id}
+              x1={centerX}
+              y1={centerY}
+              x2={nx}
+              y2={ny}
+              stroke={hoveredNode === node.id ? "#a855f7" : "#1a1a2e"}
+              strokeWidth={hoveredNode === node.id ? 0.4 : 0.2}
+              strokeDasharray="1 1"
+              initial={{ pathLength: 0 }}
+              animate={isMounted ? { pathLength: 1 } : {}}
+              transition={{ duration: 1.5, delay: 0.5 }}
+            />
+          )
+        })}
+      </svg>
+
+      {/* Central node */}
+      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20">
+        <motion.div
+          animate={{ boxShadow: ["0 0 20px rgba(0,240,255,0.15)", "0 0 40px rgba(0,240,255,0.3)", "0 0 20px rgba(0,240,255,0.15)"] }}
+          transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }}
+          className="w-28 h-28 md:w-36 md:h-36 rounded-full bg-[#0a0a0a]/90 backdrop-blur-xl border border-[#00f0ff]/30 flex flex-col items-center justify-center gap-1.5 cursor-default"
+        >
+          <span className="text-3xl md:text-4xl opacity-40 select-none" role="img" aria-hidden="true">
+            {/* White tiger silhouette as text glyph */}
+          </span>
+          <motion.div
+            animate={{ scale: [1, 1.05, 1] }}
+            transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
+            className="w-8 h-8 md:w-10 md:h-10 rounded-full bg-[#00f0ff]/10 border border-[#00f0ff]/20 flex items-center justify-center"
+          >
+            <div className="w-3 h-3 md:w-4 md:h-4 bg-[#00f0ff]/60 rounded-full" />
+          </motion.div>
+          <span className="text-[9px] md:text-[10px] font-mono font-bold text-[#00f0ff] tracking-[0.15em] text-center leading-tight mt-1">
+            THE MACAN<br />WAY
+          </span>
+        </motion.div>
+      </div>
+
+      {/* Outer nodes */}
+      {EXPLORATION_NODES.map((node, i) => {
+        const rad = (node.angle * Math.PI) / 180
+        const left = centerX + radius * Math.cos(rad)
+        const top = centerY + radius * Math.sin(rad)
+
+        return (
+          <motion.div
+            key={node.id}
+            className="absolute z-30"
+            style={{ left: `${left}%`, top: `${top}%`, transform: "translate(-50%, -50%)" }}
+            initial={{ opacity: 0, scale: 0 }}
+            animate={isMounted ? { opacity: 1, scale: 1 } : {}}
+            transition={{ delay: 0.8 + i * 0.15, type: "spring", stiffness: 260, damping: 20 }}
+          >
+            <motion.div
+              onHoverStart={() => setHoveredNode(node.id)}
+              onHoverEnd={() => setHoveredNode(null)}
+              whileHover={{ scale: 1.12, transition: { type: "spring", stiffness: 400, damping: 15 } }}
+              className="relative cursor-default group"
+            >
+              <div className={`
+                w-20 h-20 md:w-24 md:h-24 rounded-full flex items-center justify-center
+                bg-[#0a0a0a]/80 backdrop-blur-md border transition-all duration-500
+                ${hoveredNode === node.id ? "border-[#a855f7]/60 shadow-[0_0_25px_rgba(168,85,247,0.2)]" : "border-[#1a1a2e]"}
+              `}>
+                <span className="text-[8px] md:text-[9px] font-mono text-center leading-tight px-2 text-[#888] group-hover:text-[#a855f7] transition-colors duration-300 select-none">
+                  {node.label}
+                </span>
+              </div>
+
+              {/* Tooltip */}
+              <AnimatePresence>
+                {hoveredNode === node.id && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: 8 }}
+                    transition={{ duration: 0.2 }}
+                    className="absolute top-full mt-3 left-1/2 -translate-x-1/2 w-48 md:w-56 px-4 py-3 bg-[#0a0a0a]/95 backdrop-blur-xl border border-[#a855f7]/30 rounded-lg shadow-[0_0_20px_rgba(168,85,247,0.1)] z-50"
+                  >
+                    <p className="text-[10px] md:text-[11px] text-[#999] leading-relaxed text-center italic">
+                      {node.tooltip}
+                    </p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </motion.div>
+          </motion.div>
+        )
+      })}
+    </div>
+  )
+}
+
+// --- LEARNING STREAM ---
+const LEARNING_CARDS = [
+  {
+    title: "Key takeaway from Presales Magang",
+    body: "The best solution isn't the most technically impressive — it's the one that speaks the client's language. Listening first, architecting second.",
+    color: "#00f0ff",
+  },
+  {
+    title: "What I built in CASE FILE: AWANG-AI",
+    body: "A three-phase GNN framework that reduced false positives by 85% for financial crime detection. My first taste of AI solving real-world problems at scale.",
+    color: "#a855f7",
+  },
+  {
+    title: "Insight from AI Sales Intelligence",
+    body: "Data-driven selling is transformative. Watched win rates climb 140% by replacing gut feeling with predictive models. Numbers don't lie.",
+    color: "#ff00aa",
+  },
+  {
+    title: "Currently exploring as Jr Product Solution",
+    body: "Bridging the gap between what engineers build and what users actually need. Every feature should answer a real problem, not just look impressive.",
+    color: "#39ff14",
+  },
+  {
+    title: "Latest Macan Way reflection",
+    body: "Silence isn't inaction — it's observation. The best architects listen to the system before they redesign it. Patience is a strategic advantage.",
+    color: "#00f0ff",
+  },
+]
+
+function LearningStream() {
+  return (
+    <div className="relative">
+      {/* Vertical timeline line */}
+      <div className="absolute left-4 md:left-6 top-0 bottom-0 w-[1px] bg-gradient-to-b from-transparent via-[#1a1a2e] to-transparent" />
+
+      <div className="space-y-6">
+        {LEARNING_CARDS.map((card, i) => (
+          <ScrollReveal key={i} delay={i * 0.1}>
+            <motion.div
+              whileHover={{ x: 4, transition: { type: "spring", stiffness: 300, damping: 20 } }}
+              className="relative pl-12 md:pl-16 group cursor-default"
+            >
+              {/* Dot on timeline */}
+              <motion.div
+                className="absolute left-[11px] md:left-[19px] top-5 w-2.5 h-2.5 rounded-full border-2 transition-all duration-500"
+                style={{ borderColor: card.color, backgroundColor: "transparent" }}
+                whileHover={{ backgroundColor: card.color, scale: 1.4 }}
+              />
+
+              {/* Card */}
+              <div className="bg-[#0a0a0a]/60 backdrop-blur-md border border-[#1a1a2e] rounded-lg p-5 md:p-6 group-hover:border-[#1a1a2e]/80 transition-all duration-500 overflow-hidden relative">
+                {/* Subtle heartbeat glow */}
+                <motion.div
+                  className="absolute inset-0 rounded-lg pointer-events-none"
+                  animate={{ opacity: [0, 0.03, 0] }}
+                  transition={{ repeat: Infinity, duration: 4, delay: i * 0.8 }}
+                  style={{ backgroundColor: card.color }}
+                />
+
+                <h3
+                  className="text-xs font-bold font-mono tracking-[0.1em] mb-3 transition-colors duration-300"
+                  style={{ color: card.color }}
+                >
+                  {card.title}
+                </h3>
+                <p className="text-[#666] text-sm leading-[1.8] group-hover:text-[#888] transition-colors duration-500">
+                  {card.body}
+                </p>
+              </div>
+            </motion.div>
+          </ScrollReveal>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 // --- MAIN PORTFOLIO CONTENT ---
 function PortfolioContent() {
   const { isRetroMode, setRetroMode } = useMode()
@@ -643,111 +843,51 @@ function PortfolioContent() {
               </div>
             </section>
 
-            {/* ==================== PROJECTS ==================== */}
+            {/* ==================== ACTIVE EXPLORATIONS ==================== */}
             <section id="projects" className="py-28 px-4">
-              <div className="container mx-auto max-w-7xl">
+              <div className="container mx-auto max-w-5xl">
                 <ScrollReveal>
-                  <div className="flex items-center justify-between mb-16">
-                    <div className="flex items-center gap-4">
-                      <div className="p-2.5 bg-[#ff00aa]/8 border border-[#ff00aa]/20 rounded-lg">
-                        <Zap className="w-5 h-5 text-[#ff00aa]" />
-                      </div>
-                      <div>
-                        <h2 className="text-2xl md:text-3xl font-bold text-white tracking-tight">
-                          ACTIVE OPERATIONS
-                        </h2>
-                        <p className="text-[#444] font-mono text-xs mt-1 tracking-wider">
-                          CASE_FILES // LIVE_PROJECTS
-                        </p>
-                      </div>
-                    </div>
-                    <LayoutGrid className="w-5 h-5 text-[#333]" />
+                  <div className="text-center mb-20">
+                    <h2 className="text-2xl md:text-3xl font-bold text-[#00f0ff] tracking-tight font-mono drop-shadow-[0_0_15px_rgba(0,240,255,0.3)]">
+                      ACTIVE EXPLORATIONS
+                    </h2>
+                    <p className="text-[#555] text-sm mt-3 max-w-md mx-auto leading-relaxed">
+                      My Cyber Journey & Achievements — Living The Macan Way
+                    </p>
                   </div>
                 </ScrollReveal>
 
-                <div className="space-y-12">
-                  <ScrollReveal>
-                    <div className="border border-[#1a1a2e] bg-[#0a0a0a]/50 backdrop-blur-sm p-1 rounded-xl">
-                      <TTPCorrelationDemo />
-                    </div>
-                  </ScrollReveal>
+                {/* Network Graph */}
+                <ScrollReveal delay={0.2}>
+                  <ExplorationGraph />
+                </ScrollReveal>
 
-                  <ScrollReveal delay={0.15}>
-                    <div className="border border-[#1a1a2e] bg-[#0a0a0a]/50 backdrop-blur-sm p-1 rounded-xl">
-                      <MacanAgentDemo />
-                    </div>
-                  </ScrollReveal>
-
-                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                    <ScrollReveal delay={0}>
-                      <ProjectCard
-                        title="CASE FILE: AWANG-AI"
-                        badge="NATIONAL CHAMPION"
-                        description="Advanced threat intelligence framework for OJK leveraging Graph Neural Networks (GNN) and Explainable AI (xAI)."
-                        borderColor="#00f0ff"
-                        metrics={[
-                          { label: "Precision", value: "92%" },
-                          { label: "False Positives", value: "-85%" },
-                        ]}
-                        tags={["GNN", "xAI", "FinTech", "RegTech"]}
-                        links={[{ label: "Research Paper", url: "#" }]}
-                      />
-                    </ScrollReveal>
-                    <ScrollReveal delay={0.1}>
-                      <ProjectCard
-                        title="CASE FILE: CarbonChain AI"
-                        badge="REGTECH INNOVATION"
-                        description="B2B SaaS automating carbon tax compliance for enterprise."
-                        borderColor="#39ff14"
-                        metrics={[
-                          { label: "Accuracy", value: "94%" },
-                          { label: "Processing Time", value: "-60%" },
-                        ]}
-                        tags={["NLP", "ESG", "SaaS"]}
-                        links={[{ label: "View Demo", url: "#" }]}
-                      />
-                    </ScrollReveal>
-                    <ScrollReveal delay={0.2}>
-                      <ProjectCard
-                        title="CASE FILE: AI Sales Intelligence"
-                        badge="ENTERPRISE SCALE"
-                        description="AI-driven platform optimizing enterprise sales funnels."
-                        borderColor="#ff00aa"
-                        metrics={[
-                          { label: "Win Rate", value: "+140%" },
-                          { label: "Cycle Time", value: "-35%" },
-                        ]}
-                        tags={["ML", "CRM", "B2B"]}
-                        links={[{ label: "Case Study", url: "#" }]}
-                      />
-                    </ScrollReveal>
-                  </div>
-                </div>
+                <ScrollReveal delay={0.4}>
+                  <p className="text-center text-[#444] font-mono text-[11px] tracking-[0.2em] mt-16">
+                    {'>'} Building my path one insight at a time
+                  </p>
+                </ScrollReveal>
               </div>
             </section>
 
-            {/* ==================== TIMELINE ==================== */}
+            {/* ==================== LEARNING STREAM ==================== */}
             <section id="journey" className="py-28 px-4 relative">
               <div className="absolute inset-0 bg-[#050508]/50" />
-              <div className="container mx-auto max-w-7xl relative z-10">
+              {/* Subtle scanline overlay */}
+              <div className="absolute inset-0 opacity-[0.015] bg-[repeating-linear-gradient(0deg,transparent,transparent_2px,#00f0ff_2px,#00f0ff_3px)] pointer-events-none" />
+              <div className="container mx-auto max-w-3xl relative z-10">
                 <ScrollReveal>
-                  <div className="flex items-center gap-4 mb-16">
-                    <div className="p-2.5 bg-[#00f0ff]/8 border border-[#00f0ff]/20 rounded-lg">
-                      <Database className="w-5 h-5 text-[#00f0ff]" />
-                    </div>
-                    <div>
-                      <h2 className="text-2xl md:text-3xl font-bold text-white tracking-tight">
-                        MISSION LOGS
-                      </h2>
-                      <p className="text-[#444] font-mono text-xs mt-1 tracking-wider">
-                        CAREER_TIMELINE // EXPERIENCE
-                      </p>
-                    </div>
+                  <div className="text-center mb-16">
+                    <h2 className="text-2xl md:text-3xl font-bold text-[#00f0ff] tracking-tight font-mono drop-shadow-[0_0_15px_rgba(0,240,255,0.3)]">
+                      LEARNING STREAM
+                    </h2>
+                    <p className="text-[#555] text-sm mt-3 max-w-md mx-auto leading-relaxed">
+                      Reflections, insights, and moments that shaped the journey.
+                    </p>
                   </div>
                 </ScrollReveal>
-                <ScrollReveal delay={0.2}>
-                  <Timeline />
-                </ScrollReveal>
+
+                <LearningStream />
               </div>
             </section>
 
