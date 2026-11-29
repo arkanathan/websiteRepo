@@ -254,14 +254,46 @@ function HeroArchitectureDiagram({ onNavigate }: { onNavigate: (id: string) => v
           />
           <path d="M 358 135 L 392 135" fill="none" stroke="var(--sage)" strokeWidth="1.5" />
 
-          {/* Subtle signal pulse along central path */}
-          <motion.circle
-            r="2.5"
-            fill="var(--accent)"
-            initial={{ cx: 118, cy: 135, opacity: 0 }}
-            animate={{ cx: [118, 236], cy: 135, opacity: [0, 1, 0] }}
-            transition={{ repeat: Infinity, duration: 3.2, ease: "easeInOut" }}
-          />
+          {/* Animated mini line-art slime following the active node's orthogonal path */}
+          <motion.g
+            key={activeNode}
+            initial={{
+              x: 118,
+              y: activeNode === "presales" ? 46 : activeNode === "governance" ? 135 : 224,
+              opacity: 0,
+            }}
+            animate={
+              activeNode === "presales"
+                ? {
+                    x: [118, 184, 184, 228],
+                    y: [46, 46, 135, 135],
+                    opacity: [0, 1, 1, 0],
+                  }
+                : activeNode === "governance"
+                  ? {
+                      x: [118, 174, 228],
+                      y: [135, 129, 135],
+                      opacity: [0, 1, 0],
+                    }
+                  : {
+                      x: [118, 184, 184, 228],
+                      y: [224, 224, 135, 135],
+                      opacity: [0, 1, 1, 0],
+                    }
+            }
+            transition={{ repeat: Infinity, duration: 3.4, ease: "easeInOut" }}
+          >
+            <g transform="translate(-9, -11)">
+              <path
+                d="M9 1C4.5 1 1 5.5 1 10c0 2.8 3.2 3.8 8 3.8s8-1 8-3.8C17 5.5 13.5 1 9 1z"
+                fill="var(--surface)"
+                stroke="var(--accent)"
+                strokeWidth="1.4"
+              />
+              <circle cx="7" cy="8.2" r="0.9" fill="var(--accent)" />
+              <circle cx="11.5" cy="8.2" r="0.9" fill="var(--accent)" />
+            </g>
+          </motion.g>
 
           {/* Interactive Left Nodes */}
           {SYSTEM_NODES.map((node) => {
@@ -735,26 +767,94 @@ function OffTheClockSection() {
   )
 }
 
-function LineArtSlime({ className = "h-5 w-6" }: { className?: string }) {
+function SlimePose({
+  variant,
+  className = "h-8 w-11",
+}: {
+  variant: "reflective" | "stage" | "glasses" | "laptop"
+  className?: string
+}) {
+  if (variant === "stage") {
+    return (
+      <svg viewBox="0 0 48 32" className={className} aria-hidden="true">
+        {/* Slime outline */}
+        <path
+          d="M17 7C10.5 7 6 13.5 6 19.5c0 4 4.8 5.5 11 5.5s11-1.5 11-5.5C28 13.5 23.5 7 17 7z"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinejoin="round"
+        />
+        <circle cx="15" cy="16.5" r="1.1" fill="currentColor" />
+        <circle cx="21" cy="16.5" r="1.1" fill="currentColor" />
+        {/* Mini microphone + stand */}
+        <line x1="33" y1="15" x2="33" y2="25" stroke="var(--accent)" strokeWidth="1.4" strokeLinecap="round" />
+        <line x1="29.5" y1="25" x2="36.5" y2="25" stroke="var(--accent)" strokeWidth="1.4" strokeLinecap="round" />
+        <rect x="30.5" y="9.5" width="5" height="6" rx="2.5" fill="none" stroke="var(--accent)" strokeWidth="1.4" />
+        {/* Sound waves */}
+        <path d="M38.5 11c1.3 1 1.3 3 0 4" fill="none" stroke="var(--accent)" strokeWidth="1.2" strokeLinecap="round" />
+        <path d="M41.5 9.5c2 1.8 2 5.2 0 7" fill="none" stroke="var(--accent)" strokeOpacity="0.6" strokeWidth="1.2" strokeLinecap="round" />
+      </svg>
+    )
+  }
+
+  if (variant === "glasses") {
+    return (
+      <svg viewBox="0 0 44 32" className={className} aria-hidden="true">
+        <path
+          d="M22 6C14 6 8 13.5 8 20c0 4.2 5.8 6 14 6s14-1.8 14-6C36 13.5 30 6 22 6z"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinejoin="round"
+        />
+        {/* Round glasses */}
+        <circle cx="17" cy="17" r="3.2" fill="none" stroke="var(--accent)" strokeWidth="1.4" />
+        <circle cx="27" cy="17" r="3.2" fill="none" stroke="var(--accent)" strokeWidth="1.4" />
+        <line x1="20.2" y1="17" x2="23.8" y2="17" stroke="var(--accent)" strokeWidth="1.3" />
+        <circle cx="17" cy="17" r="0.9" fill="currentColor" />
+        <circle cx="27" cy="17" r="0.9" fill="currentColor" />
+      </svg>
+    )
+  }
+
+  if (variant === "laptop") {
+    return (
+      <svg viewBox="0 0 52 32" className={className} aria-hidden="true">
+        {/* Slime sitting behind laptop */}
+        <path
+          d="M17 7C10.5 7 6 13.5 6 19.5c0 4 4.8 5.5 11 5.5s11-1.5 11-5.5C28 13.5 23.5 7 17 7z"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinejoin="round"
+        />
+        <circle cx="15" cy="16.5" r="1.1" fill="currentColor" />
+        <circle cx="21" cy="16.5" r="1.1" fill="currentColor" />
+        {/* Mini open laptop */}
+        <path d="M31 24.5h15" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+        <path d="M33 24.5L36 14h11l-3 10.5" fill="none" stroke="var(--accent)" strokeWidth="1.4" strokeLinejoin="round" />
+        <circle cx="40.5" cy="19" r="1" fill="var(--accent)" />
+      </svg>
+    )
+  }
+
+  // reflective (PullQuoteBand)
   return (
-    <svg viewBox="0 0 32 24" className={className} aria-hidden="true">
+    <svg viewBox="0 0 44 32" className={className} aria-hidden="true">
       <path
-        d="M16 3C9 3 4 10 4 16.5c0 4 5 5.5 12 5.5s12-1.5 12-5.5C28 10 23 3 16 3z"
+        d="M22 9C15 9 10 15.5 10 21c0 3.8 5 5.2 12 5.2s12-1.4 12-5.2C34 15.5 29 9 22 9z"
         fill="none"
         stroke="currentColor"
         strokeWidth="1.5"
         strokeLinejoin="round"
       />
-      <path
-        d="M9.5 10.5c1-2 2.6-3.5 4.5-4.2"
-        fill="none"
-        stroke="currentColor"
-        strokeOpacity="0.55"
-        strokeWidth="1.2"
-        strokeLinecap="round"
-      />
-      <circle cx="12.5" cy="14" r="1.1" fill="currentColor" />
-      <circle cx="19.5" cy="14" r="1.1" fill="currentColor" />
+      <circle cx="18.5" cy="19" r="1.1" fill="currentColor" />
+      <circle cx="25.5" cy="19" r="1.1" fill="currentColor" />
+      {/* Tiny reflective sparks above */}
+      <line x1="22" y1="2.5" x2="22" y2="5.5" stroke="var(--accent)" strokeWidth="1.3" strokeLinecap="round" />
+      <line x1="15.5" y1="4.5" x2="17" y2="6.5" stroke="var(--accent)" strokeOpacity="0.65" strokeWidth="1.2" strokeLinecap="round" />
+      <line x1="28.5" y1="4.5" x2="27" y2="6.5" stroke="var(--accent)" strokeOpacity="0.65" strokeWidth="1.2" strokeLinecap="round" />
     </svg>
   )
 }
@@ -771,12 +871,12 @@ function SlimeLoader({
   const captions = ["Brewing tea...", "Almost there..."]
 
   useEffect(() => {
-    const t1 = setTimeout(() => setCaptionIndex(1), 1150)
+    const t1 = setTimeout(() => setCaptionIndex(1), 1600)
     const t2 = setTimeout(() => {
       setPhase("drop")
       onStartDrop()
-    }, 2350)
-    const t3 = setTimeout(() => onFinish(), 2720)
+    }, 3200)
+    const t3 = setTimeout(() => onFinish(), 3600)
     return () => {
       clearTimeout(t1)
       clearTimeout(t2)
@@ -807,31 +907,31 @@ function SlimeLoader({
           className="absolute bottom-14 left-6 right-12 h-[1.5px] bg-[#ECECEA]/20"
         />
 
-        {/* Snappy Anime-Style Hopping / Fast-Drop Slime */}
+        {/* Balanced Anime-Style Hopping / Fast-Drop Slime */}
         <motion.div
-          initial={{ x: -116, y: 0 }}
+          initial={{ x: -112, y: 0 }}
           animate={
             phase === "walk"
               ? {
-                  x: [-116, -93, -70, -47, -24, -1, 22, 45, 68, 91, 114],
-                  y: [0, -38, 0, -38, 0, -38, 0, -38, 0, -38, 0],
-                  scaleX: [1.22, 0.86, 1.2, 0.86, 1.2, 0.86, 1.2, 0.86, 1.2, 0.86, 1.15],
-                  scaleY: [0.78, 1.18, 0.8, 1.18, 0.8, 1.18, 0.8, 1.18, 0.8, 1.18, 0.85],
-                  rotate: [-3, 10, -2, 10, -2, 10, -2, 10, -2, 10, 4],
+                  x: [-112, -84, -56, -28, 0, 28, 56, 84, 112],
+                  y: [0, -34, 0, -34, 0, -34, 0, -34, 0],
+                  scaleX: [1.18, 0.88, 1.16, 0.88, 1.16, 0.88, 1.16, 0.88, 1.12],
+                  scaleY: [0.82, 1.15, 0.84, 1.15, 0.84, 1.15, 0.84, 1.15, 0.88],
+                  rotate: [-2, 8, -2, 8, -2, 8, -2, 8, 4],
                 }
               : {
-                  x: 128,
+                  x: 126,
                   y: [0, 210],
-                  scaleX: 0.82,
-                  scaleY: 1.28,
-                  rotate: 14,
+                  scaleX: 0.84,
+                  scaleY: 1.24,
+                  rotate: 12,
                   opacity: [1, 1, 0],
                 }
           }
           transition={
             phase === "walk"
-              ? { duration: 2.3, ease: "linear" }
-              : { duration: 0.36, ease: [0.6, 0, 1, 0.45] }
+              ? { duration: 3.15, ease: "linear" }
+              : { duration: 0.38, ease: [0.6, 0, 1, 0.45] }
           }
           className="relative z-10 mb-6"
         >
@@ -907,8 +1007,8 @@ function PullQuoteBand() {
       className="border-b border-[var(--border-hairline)] bg-[var(--surface-elevated)] px-6 py-24 md:py-32 transition-colors duration-200"
     >
       <motion.div style={{ y, opacity }} className="mx-auto max-w-4xl text-center">
-        <div className="mb-5 flex justify-center text-[var(--accent)]">
-          <LineArtSlime className="h-6 w-8" />
+        <div className="mb-5 flex justify-center text-[var(--ink-muted)]">
+          <SlimePose variant="reflective" className="h-8 w-11" />
         </div>
         <p className="font-serif text-3xl leading-[1.28] tracking-tight text-[var(--ink)] sm:text-4xl md:text-[2.75rem]">
           “Security guards the system and AI scales the work, yet we are more than{" "}
@@ -1303,21 +1403,16 @@ export default function Portfolio() {
         {/* Selected Work & Speaking */}
         <section id="work" className="border-b border-[var(--border-hairline)] px-6 py-20">
           <div className="mx-auto max-w-6xl">
-            <FadeIn className="mb-12 flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <p className="text-xs font-medium uppercase tracking-wider text-[var(--ink-muted)]">
-                  Selected Work &amp; Speaking
-                </p>
-                <h2 className="mt-2 font-serif text-3xl leading-[1.1] tracking-tight text-[var(--ink)] md:text-5xl">
-                  Research, enterprise presales, and human-centered speaking.
-                </h2>
-              </div>
-              <div
-                className="flex items-center gap-2 text-xs text-[var(--ink-muted)]"
-                title="Just a quiet line-art slime passing by"
-              >
-                <LineArtSlime className="h-6 w-8 text-[var(--ink-muted)]" />
-              </div>
+            <FadeIn className="mb-12">
+              <p className="text-xs font-medium uppercase tracking-wider text-[var(--ink-muted)]">
+                Selected Work &amp; Speaking
+              </p>
+              <h2 className="mt-2 font-serif text-3xl leading-[1.1] tracking-tight text-[var(--ink)] md:text-5xl">
+                Research, enterprise presales, and human-centered speaking.{" "}
+                <span className="inline-block align-middle text-[var(--ink-muted)]">
+                  <SlimePose variant="stage" className="h-9 w-12" />
+                </span>
+              </h2>
             </FadeIn>
 
             <div className="grid gap-6 md:grid-cols-3">
@@ -1387,8 +1482,11 @@ export default function Portfolio() {
               <p className="text-xs font-medium uppercase tracking-wider text-[var(--ink-muted)]">
                 How I Work
               </p>
-              <h2 className="mt-2 font-serif text-3xl tracking-tight text-[var(--ink)]">
-                Listen carefully before designing the solution.
+              <h2 className="mt-2 font-serif text-3xl leading-[1.15] tracking-tight text-[var(--ink)]">
+                Listen carefully before designing the solution.{" "}
+                <span className="inline-block align-middle text-[var(--ink-muted)]">
+                  <SlimePose variant="glasses" className="h-7 w-10" />
+                </span>
               </h2>
 
               <div className="mt-8 divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]">
@@ -1427,8 +1525,11 @@ export default function Portfolio() {
               <p className="text-xs font-medium uppercase tracking-wider text-[var(--ink-muted)]">
                 Experience &amp; Milestones
               </p>
-              <h2 className="mt-2 font-serif text-3xl tracking-tight text-[var(--ink)]">
-                Track record across presales, research, and security engineering.
+              <h2 className="mt-2 font-serif text-3xl leading-[1.15] tracking-tight text-[var(--ink)]">
+                Track record across presales, research, and security engineering.{" "}
+                <span className="inline-block align-middle text-[var(--ink-muted)]">
+                  <SlimePose variant="laptop" className="h-7 w-11" />
+                </span>
               </h2>
 
               <div className="mt-8 divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]">
@@ -1489,8 +1590,8 @@ export default function Portfolio() {
               <div className="rounded-[8px] border border-[var(--border-hairline)] bg-[var(--surface-elevated)] p-4">
                 <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[6px] border border-[var(--border-hairline)] bg-[#16181D]">
                   <Image
-                    src="/images/contact-cafe.jpg"
-                    alt="Hand-drawn editorial sketch of a round cafe table with a teacup, coffee mug, notebook, and pen"
+                    src="/images/contact-slime-tea.jpg"
+                    alt="Hand-drawn editorial illustration of a blue slime sipping steaming tea with an open notebook and pen"
                     fill
                     className="object-cover object-center"
                   />
