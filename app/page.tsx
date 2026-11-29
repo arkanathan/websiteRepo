@@ -520,15 +520,70 @@ function CardPhotoCarousel({
   )
 }
 
-const OFF_THE_CLOCK_STATS = [
-  { label: "Tea & Coffee Intake", value: 95, highlight: true },
-  { label: "Connecting & Good Chats", value: 92, highlight: false },
-  { label: "Long-Title Anime (esp. Tensura)", value: 88, highlight: false },
-  { label: "Tinkering with AI Workflows", value: 85, highlight: false },
-]
+const DAILY_RHYTHM = [
+  {
+    id: "sleep",
+    range: "00:00 – 07:00",
+    hours: 7,
+    label: "Silent Recharge",
+    short: "Sleep",
+    note: "Completely offline, quiet mode, zero notifications — full battery reset.",
+    tone: "muted",
+  },
+  {
+    id: "tea",
+    range: "07:00 – 09:00",
+    hours: 2,
+    label: "Tea & Slow Start",
+    short: "Tea",
+    note: "Warm tea first to think clearly before opening any architecture doc.",
+    tone: "sage",
+  },
+  {
+    id: "work",
+    range: "09:00 – 17:00",
+    hours: 8,
+    label: "Presales Security & People",
+    short: "Presales",
+    note: "Discovery sessions, security design, and connecting with teams at Packet Systems.",
+    tone: "accent",
+  },
+  {
+    id: "ai",
+    range: "17:00 – 21:00",
+    hours: 4,
+    label: "Coffee & AI Workflows",
+    short: "AI & Coffee",
+    note: "Coffee refill while wiring up custom agent skills, context pipelines, and diagrams.",
+    tone: "ink",
+  },
+  {
+    id: "anime",
+    range: "21:00 – 24:00",
+    hours: 3,
+    label: "Long-Title Anime",
+    short: "Tensura",
+    note: "Unwinding with anime whose titles read like full paragraphs (especially Tensura).",
+    tone: "soft",
+  },
+] as const
+
+type RhythmId = (typeof DAILY_RHYTHM)[number]["id"]
 
 function OffTheClockSection() {
   const [sageTriggered, setSageTriggered] = useState(false)
+  const [activeBlock, setActiveBlock] = useState<RhythmId>("work")
+  const selected = DAILY_RHYTHM.find((b) => b.id === activeBlock) || DAILY_RHYTHM[2]
+
+  const toneClass = (tone: (typeof DAILY_RHYTHM)[number]["tone"], isSelected: boolean) => {
+    if (tone === "accent") return "bg-[var(--accent)] text-[var(--on-accent)]"
+    if (tone === "sage") return "bg-[var(--sage)]/80 text-[#16181D]"
+    if (tone === "ink") return "bg-[var(--ink)]/75 text-[var(--surface)]"
+    if (tone === "soft") return "bg-[var(--accent-tint)] text-[var(--accent)] border border-[var(--accent)]/40"
+    return isSelected
+      ? "bg-[var(--ink-muted)]/45 text-[var(--ink)]"
+      : "bg-[var(--border-hairline)] text-[var(--ink-muted)]"
+  }
 
   return (
     <section className="border-b border-[var(--border-hairline)] px-6 py-20">
@@ -592,62 +647,80 @@ function OffTheClockSection() {
           </div>
         </FadeIn>
 
-        {/* Right: Playful Tufte Breakdown Chart + Random Facts */}
+        {/* Right: 24-Hour Rhythm Strip + Random Facts */}
         <FadeIn delay={0.08}>
           <p className="text-xs font-medium uppercase tracking-wider text-[var(--ink-muted)]">
             Off the Clock
           </p>
           <h2 className="mt-2 font-serif text-3xl tracking-tight text-[var(--ink)] md:text-4xl">
-            Good tea, good coffee, and good conversations.
+            Good tea, good coffee, and a 24-hour rhythm.
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-[var(--ink-muted)]">
-            Outside of security presales and AI workflows, I enjoy meeting new people, swapping
-            ideas over a warm cup, and unwinding with stories that have unnecessarily long titles.
+            Outside of security presales and AI workflows, I enjoy meeting new people, recharging
+            quietly, and unwinding with stories that have unnecessarily long titles.
           </p>
 
-          {/* Tufte-style Playful Horizontal Bars */}
-          <div className="mt-7 space-y-4">
-            <div className="flex items-center justify-between text-xs text-[var(--ink-muted)]">
-              <span className="font-medium text-[var(--ink)]">Daily Fuel Breakdown</span>
-              <span>self-reported, playful</span>
+          {/* 24-Hour Rhythm Strip */}
+          <div className="mt-7 rounded-[8px] border border-[var(--border-hairline)] bg-[var(--surface-elevated)] p-4">
+            <div className="mb-3 flex items-center justify-between text-xs text-[var(--ink-muted)]">
+              <span className="font-medium text-[var(--ink)]">A Typical 24 Hours</span>
+              <span className="font-mono">click or hover a block</span>
             </div>
 
-            {OFF_THE_CLOCK_STATS.map((stat, idx) => (
-              <div key={stat.label} className="space-y-1.5">
-                <div className="flex items-baseline justify-between gap-2 text-xs">
-                  <span className="text-[var(--ink)]">{stat.label}</span>
-                  <span
-                    className={`font-mono ${
-                      stat.highlight ? "text-[var(--accent)]" : "text-[var(--ink-muted)]"
-                    }`}
+            <div className="flex h-10 w-full gap-1">
+              {DAILY_RHYTHM.map((block) => {
+                const isSelected = activeBlock === block.id
+                return (
+                  <button
+                    key={block.id}
+                    type="button"
+                    onMouseEnter={() => setActiveBlock(block.id)}
+                    onClick={() => setActiveBlock(block.id)}
+                    style={{ width: `${(block.hours / 24) * 100}%` }}
+                    aria-label={`${block.label} (${block.range})`}
+                    className={`flex items-center justify-center overflow-hidden rounded-[4px] px-1 font-mono text-[11px] font-medium transition-opacity ${toneClass(
+                      block.tone,
+                      isSelected
+                    )} ${isSelected ? "opacity-100 ring-1 ring-[var(--ink)]/30" : "opacity-80 hover:opacity-100"}`}
                   >
-                    {stat.value}%
-                  </span>
-                </div>
-                <div className="h-1.5 w-full overflow-hidden rounded-[2px] bg-[var(--border-hairline)]">
-                  <motion.div
-                    initial={{ width: 0 }}
-                    whileInView={{ width: `${stat.value}%` }}
-                    viewport={{ once: true, amount: 0.4 }}
-                    transition={{ duration: 0.6, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                    className={`h-full rounded-[2px] ${
-                      stat.highlight ? "bg-[var(--accent)]" : "bg-[var(--ink-muted)]/60"
-                    }`}
-                  />
-                </div>
+                    <span className="truncate">{block.short}</span>
+                  </button>
+                )
+              })}
+            </div>
+
+            {/* Time Axis Ticks */}
+            <div className="mt-2 flex justify-between font-mono text-[11px] text-[var(--ink-muted)]">
+              <span>00:00</span>
+              <span>06:00</span>
+              <span>12:00</span>
+              <span>18:00</span>
+              <span>24:00</span>
+            </div>
+
+            {/* Active Block Detail */}
+            <div className="mt-4 rounded-[6px] border border-[var(--border-hairline)] bg-[var(--surface)] px-3.5 py-3">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <span className="text-sm font-medium text-[var(--ink)]">{selected.label}</span>
+                <span className="font-mono text-xs text-[var(--accent)]">
+                  {selected.range} · {selected.hours}h
+                </span>
               </div>
-            ))}
+              <p className="mt-1 text-xs leading-relaxed text-[var(--ink-muted)]">
+                {selected.note}
+              </p>
+            </div>
           </div>
 
           {/* Random Facts */}
-          <div className="mt-7 border-t border-[var(--border-hairline)] pt-5">
+          <div className="mt-6 border-t border-[var(--border-hairline)] pt-5">
             <p className="text-xs font-medium uppercase tracking-wider text-[var(--ink-muted)]">
               Random Facts
             </p>
             <ul className="mt-3 space-y-2 text-sm text-[var(--ink-muted)]">
               <li>— Runs on both tea and coffee; tea for deep thinking, coffee for shipping.</li>
+              <li>— Sleeps in complete silence to reset, then wakes up ready to talk to people.</li>
               <li>— Unironically enjoys anime with paragraph-long titles (especially Tensura).</li>
-              <li>— Always happy to chat—about security, AI workflows, or anything interesting.</li>
             </ul>
           </div>
         </FadeIn>
@@ -942,8 +1015,8 @@ export default function Portfolio() {
             <div className="rounded-[8px] border border-[var(--border-hairline)] bg-[var(--surface-elevated)] p-4">
               <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[6px] border border-[var(--border-hairline)]">
                 <Image
-                  src="/images/profile-whatsapp.jpg"
-                  alt="Nathan Dava Arkananta"
+                  src="/images/profile-slime.jpg"
+                  alt="Nathan Dava Arkananta with a small hand-drawn blue slime doodle on his shoulder"
                   fill
                   className="object-cover object-center"
                 />
@@ -1157,31 +1230,50 @@ export default function Portfolio() {
 
         {/* Contact */}
         <section id="contact" className="px-6 py-24">
-          <div className="mx-auto max-w-6xl">
-            <p className="text-xs font-medium uppercase tracking-wider text-[var(--ink-muted)]">
-              Contact
-            </p>
-            <h2 className="mt-2 max-w-2xl font-serif text-3xl tracking-tight text-[var(--ink)] md:text-4xl">
-              Open for conversations on security architecture, presales, and speaking.
-            </h2>
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <a
-                href="mailto:nathandava20@gmail.com"
-                className="inline-flex items-center gap-2 rounded-[6px] bg-[var(--accent)] px-5 py-3 text-sm font-medium text-[var(--on-accent)] transition-opacity hover:opacity-90"
-              >
-                <Mail className="h-4 w-4" />
-                nathandava20@gmail.com
-              </a>
-              <a
-                href="https://linkedin.com/in/nathandava"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 rounded-[6px] border border-[var(--border-hairline)] px-5 py-3 text-sm font-medium text-[var(--ink)] transition-colors hover:border-[var(--ink-muted)]"
-              >
-                Connect on LinkedIn
-                <ArrowUpRight className="h-4 w-4 text-[var(--ink-muted)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </a>
+          <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
+            <div>
+              <p className="text-xs font-medium uppercase tracking-wider text-[var(--ink-muted)]">
+                Contact
+              </p>
+              <h2 className="mt-2 max-w-2xl font-serif text-3xl tracking-tight text-[var(--ink)] md:text-4xl">
+                Always up for a good conversation — over tea, coffee, or a quick call.
+              </h2>
+              <p className="mt-4 max-w-xl text-sm leading-relaxed text-[var(--ink-muted)]">
+                Whether you want to talk security architecture, AI workflows, speaking
+                opportunities, or simply connect, feel free to say hello.
+              </p>
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <a
+                  href="mailto:nathandava20@gmail.com"
+                  className="inline-flex items-center gap-2 rounded-[6px] bg-[var(--accent)] px-5 py-3 text-sm font-medium text-[var(--on-accent)] transition-opacity hover:opacity-90"
+                >
+                  <Mail className="h-4 w-4" />
+                  nathandava20@gmail.com
+                </a>
+                <a
+                  href="https://linkedin.com/in/nathandava"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-2 rounded-[6px] border border-[var(--border-hairline)] px-5 py-3 text-sm font-medium text-[var(--ink)] transition-colors hover:border-[var(--ink-muted)]"
+                >
+                  Connect on LinkedIn
+                  <ArrowUpRight className="h-4 w-4 text-[var(--ink-muted)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </a>
+              </div>
             </div>
+
+            <FadeIn delay={0.06}>
+              <div className="rounded-[8px] border border-[var(--border-hairline)] bg-[var(--surface-elevated)] p-4">
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[6px] border border-[var(--border-hairline)] bg-[#16181D]">
+                  <Image
+                    src="/images/contact-cafe.jpg"
+                    alt="Hand-drawn editorial sketch of a round cafe table with a teacup, coffee mug, notebook, and pen"
+                    fill
+                    className="object-cover object-center"
+                  />
+                </div>
+              </div>
+            </FadeIn>
           </div>
         </section>
 
