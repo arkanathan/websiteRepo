@@ -252,8 +252,9 @@ function PortfolioContent() {
           </h1>
 
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#A4A8B0] md:text-lg">
-            Nathan Dava Arkananta — Cyber Security &amp; AI Architect bridging defensive engineering,
-            regulatory governance, and technical presales strategy.
+            Nathan Dava Arkananta — Presales Security (PSI Development Program, Packet Systems
+            Indonesia), Management Trainee &amp; Scholarship Awardee bridging defensive engineering,
+            governance, and AI architecture.
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-4">
@@ -328,17 +329,17 @@ function PortfolioContent() {
                 src="/images/profile-whatsapp.jpg"
                 alt="Nathan Dava Arkananta"
                 fill
-                className="object-cover object-top"
+                className="object-cover object-center"
               />
             </div>
             <div className="mt-4 space-y-2 border-t border-[#ECECEA]/10 pt-4 text-xs">
-              <div className="flex justify-between">
-                <span className="text-[#A4A8B0]">Role</span>
-                <span className="text-[#ECECEA]">AI &amp; Security Architect</span>
+              <div className="flex justify-between gap-2">
+                <span className="text-[#A4A8B0]">Current</span>
+                <span className="text-right text-[#ECECEA]">Presales Security (PSI DP)</span>
               </div>
-              <div className="flex justify-between">
-                <span className="text-[#A4A8B0]">Status</span>
-                <span className="text-[#8CC1B0]">Active</span>
+              <div className="flex justify-between gap-2">
+                <span className="text-[#A4A8B0]">Program</span>
+                <span className="text-right text-[#8CC1B0]">MT &amp; Scholarship Awardee</span>
               </div>
             </div>
           </div>
@@ -401,12 +402,12 @@ function PortfolioContent() {
                 className="flex flex-col justify-between rounded-[8px] border border-[#ECECEA]/12 bg-[#1C1F26] p-6"
               >
                 <div>
-                  <div className="relative mb-5 aspect-video w-full overflow-hidden rounded-[6px] border border-[#ECECEA]/10">
+                  <div className="relative mb-5 aspect-[4/3] w-full overflow-hidden rounded-[6px] border border-[#ECECEA]/10">
                     <Image
                       src={project.image}
                       alt={project.imageAlt}
                       fill
-                      className="object-cover object-top"
+                      className="object-cover object-center"
                     />
                   </div>
 
@@ -501,7 +502,28 @@ function PortfolioContent() {
               Track record across threat intelligence, research, and presales.
             </h2>
 
-            <div className="mt-8 divide-y divide-[#ECECEA]/12 border-y border-[#ECECEA]/12">
+            <div className="mt-8 rounded-[8px] border border-[#ECECEA]/12 bg-[#1C1F26] p-4">
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[6px] border border-[#ECECEA]/10">
+                <Image
+                  src="/images/psi-program.jpg"
+                  alt="Nathan Dava presenting during the Packet Systems Indonesia Development Program"
+                  fill
+                  className="object-cover object-center"
+                />
+              </div>
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span className="font-medium text-[#ECECEA]">
+                  Presales Security — PSI Development Program
+                </span>
+                <span className="text-[#8CC1B0]">Oct 2026 – Present</span>
+              </div>
+              <p className="mt-1 text-xs text-[#A4A8B0]">
+                Management Trainee &amp; Packet Systems Scholarship Awardee · PT Packet Systems
+                Indonesia (Logicalis)
+              </p>
+            </div>
+
+            <div className="mt-6 divide-y divide-[#ECECEA]/12 border-y border-[#ECECEA]/12">
               {TIMELINE.map((item, idx) => (
                 <div key={`${item.role}-${idx}`} className="py-5">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
