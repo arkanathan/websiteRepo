@@ -160,6 +160,207 @@ const FIELD_NOTES = [
   },
 ]
 
+function HeroArchitectureDiagram() {
+  return (
+    <div className="rounded-[8px] border border-[#ECECEA]/12 bg-[#1C1F26] p-5">
+      <div className="mb-3 flex items-center justify-between border-b border-[#ECECEA]/10 pb-3 text-xs text-[#A4A8B0]">
+        <span className="font-mono text-[#ECECEA]">SYSTEM MAP // NATHAN DAVA</span>
+        <span className="font-mono text-[#8CC1B0]">PRESALES · AI · GRC</span>
+      </div>
+
+      <div
+        className="relative overflow-hidden rounded-[6px] border border-[#ECECEA]/10 bg-[#16181D] p-4"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, rgba(236,236,234,0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(236,236,234,0.035) 1px, transparent 1px)",
+          backgroundSize: "24px 24px",
+        }}
+      >
+        <svg
+          viewBox="0 0 420 270"
+          className="h-auto w-full"
+          role="img"
+          aria-label="Architecture diagram showing Security Presales, Governance & Risk, and Applied AI converging into Enterprise Resilience"
+        >
+          {/* Orthogonal connectors */}
+          <path
+            d="M 118 46 L 184 46 L 184 135 L 236 135"
+            fill="none"
+            stroke="rgba(236,236,234,0.22)"
+            strokeWidth="1.25"
+          />
+          <path
+            d="M 118 135 L 236 135"
+            fill="none"
+            stroke="rgba(236,236,234,0.22)"
+            strokeWidth="1.25"
+          />
+          <path
+            d="M 118 224 L 184 224 L 184 135 L 236 135"
+            fill="none"
+            stroke="rgba(236,236,234,0.22)"
+            strokeWidth="1.25"
+          />
+          <path
+            d="M 358 135 L 392 135"
+            fill="none"
+            stroke="#8CC1B0"
+            strokeWidth="1.5"
+          />
+
+          {/* Subtle signal pulse along central path */}
+          <motion.circle
+            r="2.5"
+            fill="#7EA8E6"
+            initial={{ cx: 118, cy: 135, opacity: 0 }}
+            animate={{ cx: [118, 236], cy: 135, opacity: [0, 1, 0] }}
+            transition={{ repeat: Infinity, duration: 3.2, ease: "easeInOut" }}
+          />
+
+          {/* Left Input Nodes */}
+          <g>
+            <rect
+              x="12"
+              y="22"
+              width="106"
+              height="48"
+              rx="4"
+              fill="#1C1F26"
+              stroke="rgba(236,236,234,0.18)"
+            />
+            <text x="22" y="42" fill="#ECECEA" fontSize="11" fontFamily="var(--font-sans)" fontWeight="500">
+              Presales
+            </text>
+            <text x="22" y="57" fill="#A4A8B0" fontSize="9.5" fontFamily="var(--font-mono)">
+              Discovery · PoC
+            </text>
+          </g>
+
+          <g>
+            <rect
+              x="12"
+              y="111"
+              width="106"
+              height="48"
+              rx="4"
+              fill="#1C1F26"
+              stroke="rgba(236,236,234,0.18)"
+            />
+            <text x="22" y="131" fill="#ECECEA" fontSize="11" fontFamily="var(--font-sans)" fontWeight="500">
+              Governance
+            </text>
+            <text x="22" y="146" fill="#A4A8B0" fontSize="9.5" fontFamily="var(--font-mono)">
+              ISO 27001 · GRC
+            </text>
+          </g>
+
+          <g>
+            <rect
+              x="12"
+              y="200"
+              width="106"
+              height="48"
+              rx="4"
+              fill="#1C1F26"
+              stroke="rgba(236,236,234,0.18)"
+            />
+            <text x="22" y="220" fill="#ECECEA" fontSize="11" fontFamily="var(--font-sans)" fontWeight="500">
+              Applied AI
+            </text>
+            <text x="22" y="235" fill="#A4A8B0" fontSize="9.5" fontFamily="var(--font-mono)">
+              GNN · SHAP/LIME
+            </text>
+          </g>
+
+          {/* Focal Convergence Node (Biru Tinta) */}
+          <g>
+            <rect
+              x="236"
+              y="97"
+              width="122"
+              height="76"
+              rx="6"
+              fill="rgba(126,168,230,0.10)"
+              stroke="#7EA8E6"
+              strokeWidth="1.5"
+            />
+            <text x="248" y="124" fill="#7EA8E6" fontSize="9.5" fontFamily="var(--font-mono)">
+              OUTCOME
+            </text>
+            <text x="248" y="143" fill="#ECECEA" fontSize="12" fontFamily="var(--font-sans)" fontWeight="600">
+              Decision-Ready
+            </text>
+            <text x="248" y="159" fill="#ECECEA" fontSize="12" fontFamily="var(--font-sans)" fontWeight="600">
+              Architecture
+            </text>
+          </g>
+
+          {/* Output Arrowhead */}
+          <polygon points="392,131 402,135 392,139" fill="#8CC1B0" />
+        </svg>
+      </div>
+
+      <div className="mt-3 grid grid-cols-3 gap-3 text-xs">
+        <div className="rounded-[4px] border border-[#ECECEA]/10 bg-[#16181D] px-3 py-2">
+          <div className="text-[#A4A8B0]">Current</div>
+          <div className="mt-0.5 font-mono text-[#ECECEA]">PSI DP</div>
+        </div>
+        <div className="rounded-[4px] border border-[#ECECEA]/10 bg-[#16181D] px-3 py-2">
+          <div className="text-[#A4A8B0]">OJK 2025</div>
+          <div className="mt-0.5 font-mono text-[#7EA8E6]">2nd Place</div>
+        </div>
+        <div className="rounded-[4px] border border-[#ECECEA]/10 bg-[#16181D] px-3 py-2">
+          <div className="text-[#A4A8B0]">TEDx 2026</div>
+          <div className="mt-0.5 font-mono text-[#ECECEA]">Speaker</div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function CapabilitySchematic({ code }: { code: string }) {
+  if (code === "01") {
+    return (
+      <svg viewBox="0 0 220 44" className="mb-4 h-11 w-full" aria-hidden="true">
+        <rect x="2" y="10" width="52" height="24" rx="4" fill="#16181D" stroke="rgba(236,236,234,0.2)" />
+        <line x1="54" y1="22" x2="82" y2="22" stroke="rgba(236,236,234,0.25)" strokeWidth="1.2" />
+        <rect x="82" y="10" width="56" height="24" rx="4" fill="rgba(126,168,230,0.12)" stroke="#7EA8E6" />
+        <line x1="138" y1="22" x2="166" y2="22" stroke="#8CC1B0" strokeWidth="1.2" />
+        <rect x="166" y="10" width="52" height="24" rx="4" fill="#16181D" stroke="rgba(236,236,234,0.2)" />
+        <text x="28" y="25" textAnchor="middle" fill="#A4A8B0" fontSize="9" fontFamily="var(--font-mono)">RISK</text>
+        <text x="110" y="25" textAnchor="middle" fill="#7EA8E6" fontSize="9" fontFamily="var(--font-mono)">DESIGN</text>
+        <text x="192" y="25" textAnchor="middle" fill="#8CC1B0" fontSize="9" fontFamily="var(--font-mono)">POC</text>
+      </svg>
+    )
+  }
+  if (code === "02") {
+    return (
+      <svg viewBox="0 0 220 44" className="mb-4 h-11 w-full" aria-hidden="true">
+        <rect x="2" y="6" width="216" height="32" rx="4" fill="#16181D" stroke="rgba(236,236,234,0.12)" />
+        <rect x="10" y="14" width="60" height="16" rx="3" fill="rgba(236,236,234,0.06)" />
+        <rect x="78" y="14" width="64" height="16" rx="3" fill="rgba(126,168,230,0.14)" stroke="#7EA8E6" strokeWidth="0.9" />
+        <rect x="150" y="14" width="60" height="16" rx="3" fill="rgba(140,193,176,0.12)" />
+        <text x="40" y="25" textAnchor="middle" fill="#A4A8B0" fontSize="8.5" fontFamily="var(--font-mono)">POLICY</text>
+        <text x="110" y="25" textAnchor="middle" fill="#7EA8E6" fontSize="8.5" fontFamily="var(--font-mono)">ISO 27001</text>
+        <text x="180" y="25" textAnchor="middle" fill="#8CC1B0" fontSize="8.5" fontFamily="var(--font-mono)">AUDIT</text>
+      </svg>
+    )
+  }
+  return (
+    <svg viewBox="0 0 220 44" className="mb-4 h-11 w-full" aria-hidden="true">
+      <line x1="22" y1="14" x2="64" y2="22" stroke="rgba(236,236,234,0.22)" strokeWidth="1.2" />
+      <line x1="22" y1="30" x2="64" y2="22" stroke="rgba(236,236,234,0.22)" strokeWidth="1.2" />
+      <line x1="64" y1="22" x2="108" y2="22" stroke="#7EA8E6" strokeWidth="1.4" />
+      <circle cx="22" cy="14" r="5" fill="#16181D" stroke="rgba(236,236,234,0.35)" />
+      <circle cx="22" cy="30" r="5" fill="#16181D" stroke="rgba(236,236,234,0.35)" />
+      <circle cx="64" cy="22" r="6" fill="rgba(126,168,230,0.15)" stroke="#7EA8E6" />
+      <rect x="118" y="11" width="98" height="22" rx="4" fill="#16181D" stroke="rgba(236,236,234,0.15)" />
+      <rect x="126" y="18" width="44" height="8" rx="2" fill="#7EA8E6" />
+      <text x="176" y="25" fill="#A4A8B0" fontSize="8.5" fontFamily="var(--font-mono)">xAI</text>
+    </svg>
+  )
+}
+
 function FadeIn({
   children,
   delay = 0,
@@ -362,8 +563,8 @@ export default function Portfolio() {
       </header>
 
       {/* Hero */}
-      <section id="overview" className="border-b border-[#ECECEA]/12 px-6 py-24 md:py-32">
-        <div className="mx-auto max-w-6xl">
+      <section id="overview" className="border-b border-[#ECECEA]/12 px-6 py-20 md:py-28">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -374,11 +575,11 @@ export default function Portfolio() {
               <span>Open to collaboration · Jakarta, Indonesia</span>
             </div>
 
-            <h1 className="max-w-4xl font-serif text-4xl leading-[1.08] tracking-tight text-[#ECECEA] sm:text-5xl md:text-6xl">
+            <h1 className="font-serif text-4xl leading-[1.08] tracking-tight text-[#ECECEA] sm:text-5xl md:text-6xl">
               Bridging enterprise security, applied AI, and clear human communication.
             </h1>
 
-            <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#A4A8B0] md:text-lg">
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-[#A4A8B0] md:text-lg">
               Nathan Dava Arkananta — Presales Security (PSI Development Program, PT Packet Systems
               Indonesia). Management Trainee and Scholarship Awardee focused on turning complex
               technical architectures into practical business outcomes.
@@ -403,6 +604,14 @@ export default function Portfolio() {
               </a>
             </div>
           </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <HeroArchitectureDiagram />
+          </motion.div>
         </div>
       </section>
 
@@ -423,8 +632,9 @@ export default function Portfolio() {
               <FadeIn key={cap.code} delay={idx * 0.06}>
                 <div className="flex h-full flex-col justify-between rounded-[8px] border border-[#ECECEA]/12 bg-[#1C1F26] p-7 transition-colors hover:border-[#ECECEA]/25">
                 <div>
+                  <CapabilitySchematic code={cap.code} />
                   <span className="font-mono text-xs text-[#A4A8B0]">{cap.code}</span>
-                  <h3 className="mt-3 font-serif text-2xl text-[#ECECEA]">{cap.title}</h3>
+                  <h3 className="mt-2 font-serif text-2xl text-[#ECECEA]">{cap.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-[#A4A8B0]">{cap.summary}</p>
                 </div>
 
