@@ -31,6 +31,8 @@ const CAPABILITIES = [
   {
     code: "01",
     title: "Security Presales & Discovery",
+    image: "/images/focus-presales.jpg",
+    imageAlt: "Hand-drawn editorial illustration of a compass, shield, and folded map",
     summary:
       "Turning messy enterprise security problems into clear architectures, realistic PoCs, and proposals that actually make sense to non-engineers.",
     items: ["Technical Discovery", "SOCRadar & SIEM", "Solution Design"],
@@ -38,6 +40,8 @@ const CAPABILITIES = [
   {
     code: "02",
     title: "Governance & Risk",
+    image: "/images/focus-governance.jpg",
+    imageAlt: "Hand-drawn editorial illustration of a precision balance scale with a document and key",
     summary:
       "Making compliance and risk frameworks useful in real life, so security helps teams ship instead of just saying no.",
     items: ["ISO/IEC 27001:2022", "GRC", "Risk Assessment"],
@@ -45,6 +49,8 @@ const CAPABILITIES = [
   {
     code: "03",
     title: "AI Orchestration & Context Eng",
+    image: "/images/focus-ai.jpg",
+    imageAlt: "Hand-drawn editorial illustration of a fountain pen guiding a blue ink ribbon through geometric blocks",
     summary:
       "Building agentic workflows, custom skills, and explainable ML prototypes where humans stay firmly in the loop.",
     items: ["Context Engineering", "Agentic Workflows", "GNN · SHAP/LIME"],
@@ -729,6 +735,129 @@ function OffTheClockSection() {
   )
 }
 
+function SlimeLoader({ onFinish }: { onFinish: () => void }) {
+  const [phase, setPhase] = useState<"bounce" | "drop">("bounce")
+  const [captionIndex, setCaptionIndex] = useState(0)
+  const captions = ["Brewing tea...", "Warming up workflows...", "Ready."]
+
+  useEffect(() => {
+    const t1 = setTimeout(() => setCaptionIndex(1), 1700)
+    const t2 = setTimeout(() => setCaptionIndex(2), 3400)
+    const t3 = setTimeout(() => setPhase("drop"), 4500)
+    const t4 = setTimeout(() => onFinish(), 5400)
+    return () => {
+      clearTimeout(t1)
+      clearTimeout(t2)
+      clearTimeout(t3)
+      clearTimeout(t4)
+    }
+  }, [onFinish])
+
+  const handleSkip = () => {
+    setPhase("drop")
+    setTimeout(onFinish, 420)
+  }
+
+  return (
+    <motion.div
+      initial={{ y: 0 }}
+      exit={{ y: "100%" }}
+      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+      className="fixed inset-0 z-[200] flex flex-col items-center justify-center bg-[#16181D] text-[#ECECEA]"
+      role="status"
+      aria-label="Loading Nathan Dava portfolio"
+    >
+      <div className="relative flex h-44 w-44 flex-col items-center justify-center">
+        {/* Falling motion lines (visible during drop phase) */}
+        <AnimatePresence>
+          {phase === "drop" && (
+            <motion.svg
+              viewBox="0 0 80 60"
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 12 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.25 }}
+              className="pointer-events-none absolute top-0 h-14 w-20"
+              aria-hidden="true"
+            >
+              <line x1="22" y1="6" x2="22" y2="38" stroke="#ECECEA" strokeOpacity="0.45" strokeWidth="1.5" strokeLinecap="round" />
+              <line x1="40" y1="2" x2="40" y2="48" stroke="#7EA8E6" strokeOpacity="0.85" strokeWidth="1.75" strokeLinecap="round" />
+              <line x1="58" y1="10" x2="58" y2="40" stroke="#ECECEA" strokeOpacity="0.45" strokeWidth="1.5" strokeLinecap="round" />
+            </motion.svg>
+          )}
+        </AnimatePresence>
+
+        {/* Bouncing / Falling Slime */}
+        <motion.div
+          animate={
+            phase === "bounce"
+              ? {
+                  y: [0, -28, 0],
+                  scaleX: [1.06, 0.94, 1.06],
+                  scaleY: [0.92, 1.08, 0.92],
+                }
+              : {
+                  y: [0, 140],
+                  scaleX: 0.88,
+                  scaleY: 1.18,
+                  opacity: [1, 1, 0],
+                }
+          }
+          transition={
+            phase === "bounce"
+              ? { repeat: Infinity, duration: 0.95, ease: "easeInOut" }
+              : { duration: 0.7, ease: [0.55, 0, 1, 0.45] }
+          }
+          className="relative z-10"
+        >
+          <svg viewBox="0 0 80 64" className="h-16 w-20" aria-hidden="true">
+            <path
+              d="M40 8C22 8 10 26 10 43c0 11 13 15 30 15s30-4 30-15C70 26 58 8 40 8z"
+              fill="#7EA8E6"
+              stroke="#ECECEA"
+              strokeWidth="2.5"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M23 27c2-5 6-9 11-11"
+              fill="none"
+              stroke="#ECECEA"
+              strokeOpacity="0.6"
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
+            <circle cx="31" cy="37" r="2.6" fill="#16181D" />
+            <circle cx="49" cy="37" r="2.6" fill="#16181D" />
+          </svg>
+        </motion.div>
+
+        {/* Floor hairline (fades out when slime drops) */}
+        <motion.div
+          animate={{ opacity: phase === "drop" ? 0 : 1, scaleX: phase === "bounce" ? [1, 0.72, 1] : 0.4 }}
+          transition={
+            phase === "bounce"
+              ? { repeat: Infinity, duration: 0.95, ease: "easeInOut" }
+              : { duration: 0.25 }
+          }
+          className="mt-2 h-[2px] w-16 rounded-full bg-[#ECECEA]/20"
+        />
+      </div>
+
+      <p className="mt-4 font-mono text-xs tracking-wide text-[#A4A8B0]">
+        {phase === "drop" ? "Dropping in..." : captions[captionIndex]}
+      </p>
+
+      <button
+        type="button"
+        onClick={handleSkip}
+        className="fixed right-6 bottom-6 rounded-[6px] border border-[#ECECEA]/15 px-3 py-1.5 font-mono text-xs text-[#A4A8B0] transition-colors hover:border-[#7EA8E6] hover:text-[#ECECEA]"
+      >
+        Skip
+      </button>
+    </motion.div>
+  )
+}
+
 function PullQuoteBand() {
   const ref = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({
@@ -744,11 +873,13 @@ function PullQuoteBand() {
       className="border-b border-[var(--border-hairline)] bg-[var(--surface-elevated)] px-6 py-20 md:py-28 transition-colors duration-200"
     >
       <motion.div style={{ y, opacity }} className="mx-auto max-w-4xl text-center">
-        <p className="font-serif text-2xl leading-[1.3] tracking-tight text-[var(--ink)] sm:text-3xl md:text-4xl">
-          “Models score risk. People live with it. We are more than numbers, we are human.”
+        <p className="font-serif text-2xl leading-[1.32] tracking-tight text-[var(--ink)] sm:text-3xl md:text-4xl">
+          “Security guards the system and AI scales the work, yet we are more than{" "}
+          <strong className="font-sans font-semibold italic text-[var(--accent)]">just</strong>{" "}
+          metrics on a screen — we are people with real stories, meant to connect.”
         </p>
         <p className="mt-5 font-mono text-xs uppercase tracking-wider text-[var(--ink-muted)]">
-          On Risk, AI &amp; Humanity · TEDxTelkom University
+          On Security, AI &amp; Humanity · TEDxTelkom University
         </p>
       </motion.div>
     </section>
@@ -756,6 +887,7 @@ function PullQuoteBand() {
 }
 
 export default function Portfolio() {
+  const [showLoader, setShowLoader] = useState(false)
   const [activeSection, setActiveSection] = useState("overview")
   const [navOpen, setNavOpen] = useState(false)
   const [register, setRegister] = useState<"stage" | "editorial">("stage")
@@ -764,6 +896,25 @@ export default function Portfolio() {
     index: number
     title: string
   } | null>(null)
+
+  useEffect(() => {
+    try {
+      if (!sessionStorage.getItem("nd_loader_seen")) {
+        setShowLoader(true)
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, [])
+
+  const finishLoader = () => {
+    try {
+      sessionStorage.setItem("nd_loader_seen", "1")
+    } catch {
+      // ignore storage errors
+    }
+    setShowLoader(false)
+  }
 
   useEffect(() => {
     const root = document.documentElement
@@ -818,6 +969,10 @@ export default function Portfolio() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <AnimatePresence>
+        {showLoader && <SlimeLoader onFinish={finishLoader} />}
+      </AnimatePresence>
+
       <div className="min-h-screen bg-[var(--surface)] text-[var(--ink)] transition-colors duration-200">
         {/* Header */}
         <header className="sticky top-0 z-50 border-b border-[var(--border-hairline)] bg-[var(--surface)] transition-colors duration-200">
@@ -986,7 +1141,14 @@ export default function Portfolio() {
                 <FadeIn key={cap.code} delay={idx * 0.06}>
                   <div className="flex h-full flex-col justify-between rounded-[8px] border border-[var(--border-hairline)] bg-[var(--surface-elevated)] p-7 transition-colors hover:border-[var(--ink-muted)]">
                     <div>
-                      <CapabilitySchematic code={cap.code} />
+                      <div className="relative mb-5 aspect-video w-full overflow-hidden rounded-[6px] border border-[var(--border-hairline)] bg-[#16181D]">
+                        <Image
+                          src={cap.image}
+                          alt={cap.imageAlt}
+                          fill
+                          className="object-cover object-center"
+                        />
+                      </div>
                       <span className="font-mono text-xs text-[var(--ink-muted)]">{cap.code}</span>
                       <h3 className="mt-2 font-serif text-2xl text-[var(--ink)]">{cap.title}</h3>
                       <p className="mt-3 text-sm leading-relaxed text-[var(--ink-muted)]">{cap.summary}</p>
