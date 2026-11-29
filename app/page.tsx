@@ -520,6 +520,142 @@ function CardPhotoCarousel({
   )
 }
 
+const OFF_THE_CLOCK_STATS = [
+  { label: "Tea & Coffee Intake", value: 95, highlight: true },
+  { label: "Connecting & Good Chats", value: 92, highlight: false },
+  { label: "Long-Title Anime (esp. Tensura)", value: 88, highlight: false },
+  { label: "Tinkering with AI Workflows", value: 85, highlight: false },
+]
+
+function OffTheClockSection() {
+  const [sageTriggered, setSageTriggered] = useState(false)
+
+  return (
+    <section className="border-b border-[var(--border-hairline)] px-6 py-20">
+      <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2">
+        {/* Left: Editorial Desk Illustration + Subtle Tensura Easter Egg */}
+        <FadeIn>
+          <div className="rounded-[8px] border border-[var(--border-hairline)] bg-[var(--surface-elevated)] p-4">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[6px] border border-[var(--border-hairline)] bg-[#16181D]">
+              <Image
+                src="/images/off-the-clock.jpg"
+                alt="Minimalist desk illustration with teacup, coffee mug, laptop node graph, microphone, books, and a tiny blue slime"
+                fill
+                className="object-cover object-center"
+              />
+            </div>
+
+            <div className="mt-3 flex items-center justify-between gap-3">
+              <button
+                type="button"
+                onClick={() => setSageTriggered((v) => !v)}
+                className="inline-flex items-center gap-2 text-left text-xs text-[var(--ink-muted)] transition-colors hover:text-[var(--accent)]"
+              >
+                <svg
+                  viewBox="0 0 24 20"
+                  className="h-4 w-5 shrink-0"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M12 2C7 2 3 7.5 3 13c0 3.5 4 5 9 5s9-1.5 9-5c0-5.5-4-11-9-11z"
+                    fill="var(--accent-tint)"
+                    stroke="var(--accent)"
+                    strokeWidth="1.5"
+                  />
+                  <circle cx="9.2" cy="11.5" r="1" fill="var(--accent)" />
+                  <circle cx="14.8" cy="11.5" r="1" fill="var(--accent)" />
+                </svg>
+                <span>
+                  {sageTriggered
+                    ? "Hide desk note"
+                    : "Spotted the little blue slime beside the teacup?"}
+                </span>
+              </button>
+              <span className="font-mono text-xs text-[var(--ink-muted)]">4:3 · Desk</span>
+            </div>
+
+            <AnimatePresence>
+              {sageTriggered && (
+                <motion.div
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: "auto" }}
+                  exit={{ opacity: 0, height: 0 }}
+                  transition={{ duration: 0.25 }}
+                  className="overflow-hidden"
+                >
+                  <div className="mt-3 rounded-[4px] border border-[var(--accent)]/40 bg-[var(--accent-tint)] px-3 py-2 font-mono text-xs text-[var(--ink)]">
+                    [Notice] Great Sage confirms: yes, that&apos;s a Tensura reference.
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        </FadeIn>
+
+        {/* Right: Playful Tufte Breakdown Chart + Random Facts */}
+        <FadeIn delay={0.08}>
+          <p className="text-xs font-medium uppercase tracking-wider text-[var(--ink-muted)]">
+            Off the Clock
+          </p>
+          <h2 className="mt-2 font-serif text-3xl tracking-tight text-[var(--ink)] md:text-4xl">
+            Good tea, good coffee, and good conversations.
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-[var(--ink-muted)]">
+            Outside of security presales and AI workflows, I enjoy meeting new people, swapping
+            ideas over a warm cup, and unwinding with stories that have unnecessarily long titles.
+          </p>
+
+          {/* Tufte-style Playful Horizontal Bars */}
+          <div className="mt-7 space-y-4">
+            <div className="flex items-center justify-between text-xs text-[var(--ink-muted)]">
+              <span className="font-medium text-[var(--ink)]">Daily Fuel Breakdown</span>
+              <span>self-reported, playful</span>
+            </div>
+
+            {OFF_THE_CLOCK_STATS.map((stat, idx) => (
+              <div key={stat.label} className="space-y-1.5">
+                <div className="flex items-baseline justify-between gap-2 text-xs">
+                  <span className="text-[var(--ink)]">{stat.label}</span>
+                  <span
+                    className={`font-mono ${
+                      stat.highlight ? "text-[var(--accent)]" : "text-[var(--ink-muted)]"
+                    }`}
+                  >
+                    {stat.value}%
+                  </span>
+                </div>
+                <div className="h-1.5 w-full overflow-hidden rounded-[2px] bg-[var(--border-hairline)]">
+                  <motion.div
+                    initial={{ width: 0 }}
+                    whileInView={{ width: `${stat.value}%` }}
+                    viewport={{ once: true, amount: 0.4 }}
+                    transition={{ duration: 0.6, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                    className={`h-full rounded-[2px] ${
+                      stat.highlight ? "bg-[var(--accent)]" : "bg-[var(--ink-muted)]/60"
+                    }`}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Random Facts */}
+          <div className="mt-7 border-t border-[var(--border-hairline)] pt-5">
+            <p className="text-xs font-medium uppercase tracking-wider text-[var(--ink-muted)]">
+              Random Facts
+            </p>
+            <ul className="mt-3 space-y-2 text-sm text-[var(--ink-muted)]">
+              <li>— Runs on both tea and coffee; tea for deep thinking, coffee for shipping.</li>
+              <li>— Unironically enjoys anime with paragraph-long titles (especially Tensura).</li>
+              <li>— Always happy to chat—about security, AI workflows, or anything interesting.</li>
+            </ul>
+          </div>
+        </FadeIn>
+      </div>
+    </section>
+  )
+}
+
 function PullQuoteBand() {
   const ref = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({
@@ -829,23 +965,22 @@ export default function Portfolio() {
                 About Me
               </p>
               <h2 className="mt-2 font-serif text-3xl tracking-tight text-[var(--ink)] md:text-4xl">
-                Curious by default, grounded in real work, allergic to corporate fluff.
+                Curious by default, energized by connecting with people.
               </h2>
 
               <div className="mt-6 space-y-4 border-l-2 border-[var(--border-hairline)] pl-5 text-base leading-relaxed text-[var(--ink-muted)]">
                 <p>
-                  I studied Informatics at Telkom University and somehow ended up right where{" "}
+                  I studied Informatics at Telkom University and found my sweet spot where{" "}
                   <span className="text-[var(--ink)]">cybersecurity</span>,{" "}
                   <span className="text-[var(--ink)]">AI orchestration</span>, and{" "}
-                  <span className="text-[var(--ink)]">people</span> collide. Right now, I&apos;m in
-                  the PSI Development Program at PT Packet Systems Indonesia (Logicalis) as a
-                  Presales Security Management Trainee and Scholarship Awardee.
+                  <span className="text-[var(--ink)]">people</span> meet. Right now, I&apos;m in the
+                  PSI Development Program at PT Packet Systems Indonesia (Logicalis) as a Presales
+                  Security Management Trainee and Scholarship Awardee.
                 </p>
                 <p>
-                  I don&apos;t pretend to have all the answers. I just enjoy figuring out how
-                  systems break, designing context pipelines and AI agent workflows to work smarter,
-                  and occasionally stepping onto a stage like TEDx to talk about what happens behind
-                  the numbers we chase.
+                  I genuinely enjoy talking with people from different backgrounds—whether
+                  listening to an enterprise team&apos;s security challenges, wiring up custom AI
+                  agent workflows, or sharing an honest story on a stage like TEDx.
                 </p>
               </div>
 
@@ -863,24 +998,16 @@ export default function Portfolio() {
                 <div className="rounded-[6px] border border-[var(--border-hairline)] bg-[var(--surface-elevated)] p-4">
                   <div className="text-xs text-[var(--ink-muted)]">Interests</div>
                   <div className="mt-1 text-sm text-[var(--ink)]">
-                    Cybersecurity · Speaking · Diagrams
+                    Cybersecurity · Speaking · Tea &amp; Coffee
                   </div>
                 </div>
-              </div>
-
-              <div className="mt-6 rounded-[6px] border border-[var(--border-hairline)] bg-[var(--surface-elevated)] p-4">
-                <div className="text-xs font-medium uppercase tracking-wider text-[var(--ink-muted)]">
-                  A Few Honest Notes
-                </div>
-                <ul className="mt-2.5 space-y-1.5 text-sm text-[var(--ink-muted)]">
-                  <li>— Built and orchestrated this site using custom AI agent skills and design rules.</li>
-                  <li>— Prefers straightforward conversations over performative LinkedIn humble-brags.</li>
-                  <li>— Happiest when turning a messy security architecture into one clear diagram.</li>
-                </ul>
               </div>
             </div>
           </div>
         </section>
+
+        {/* Off the Clock (Visual Fun Facts & Illustration) */}
+        <OffTheClockSection />
 
         {/* Pull-Quote Band */}
         <PullQuoteBand />
