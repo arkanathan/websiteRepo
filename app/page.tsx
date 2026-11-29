@@ -1,7 +1,8 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, type ReactNode } from "react"
 import Image from "next/image"
+import { motion, AnimatePresence, MotionConfig } from "framer-motion"
 import { Mail, ArrowUpRight, Menu, X, ChevronLeft, ChevronRight } from "lucide-react"
 
 import Footer from "@/components/footer"
@@ -159,6 +160,28 @@ const FIELD_NOTES = [
   },
 ]
 
+function FadeIn({
+  children,
+  delay = 0,
+  className = "",
+}: {
+  children: ReactNode
+  delay?: number
+  className?: string
+}) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 12 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.45, delay, ease: [0.22, 1, 0.36, 1] }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  )
+}
+
 function CardPhotoCarousel({
   images,
   title,
@@ -176,12 +199,23 @@ function CardPhotoCarousel({
   return (
     <div className="mb-5">
       <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[6px] border border-[#ECECEA]/10 bg-[#16181D]">
-        <Image
-          src={current.src}
-          alt={current.alt}
-          fill
-          className="object-cover object-center"
-        />
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={current.src}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25, ease: "easeOut" }}
+            className="absolute inset-0"
+          >
+            <Image
+              src={current.src}
+              alt={current.alt}
+              fill
+              className="object-cover object-center"
+            />
+          </motion.div>
+        </AnimatePresence>
 
         {total > 1 && (
           <div className="absolute inset-x-2 bottom-2 flex items-center justify-between">
@@ -257,6 +291,7 @@ export default function Portfolio() {
   }
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="min-h-screen bg-[#16181D] text-[#ECECEA]">
       {/* Header */}
       <header className="sticky top-0 z-50 border-b border-[#ECECEA]/12 bg-[#16181D]">
@@ -329,60 +364,64 @@ export default function Portfolio() {
       {/* Hero */}
       <section id="overview" className="border-b border-[#ECECEA]/12 px-6 py-24 md:py-32">
         <div className="mx-auto max-w-6xl">
-          <div className="mb-8 inline-flex items-center gap-2.5 text-xs text-[#8CC1B0]">
-            <span className="inline-block h-2 w-2 rounded-[2px] bg-[#8CC1B0]" aria-hidden="true" />
-            <span>Open to collaboration · Jakarta, Indonesia</span>
-          </div>
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <div className="mb-8 inline-flex items-center gap-2.5 text-xs text-[#8CC1B0]">
+              <span className="inline-block h-2 w-2 rounded-[2px] bg-[#8CC1B0]" aria-hidden="true" />
+              <span>Open to collaboration · Jakarta, Indonesia</span>
+            </div>
 
-          <h1 className="max-w-4xl font-serif text-4xl leading-[1.08] tracking-tight text-[#ECECEA] sm:text-5xl md:text-6xl">
-            Bridging enterprise security, applied AI, and clear human communication.
-          </h1>
+            <h1 className="max-w-4xl font-serif text-4xl leading-[1.08] tracking-tight text-[#ECECEA] sm:text-5xl md:text-6xl">
+              Bridging enterprise security, applied AI, and clear human communication.
+            </h1>
 
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#A4A8B0] md:text-lg">
-            Nathan Dava Arkananta — Presales Security (PSI Development Program, PT Packet Systems
-            Indonesia). Management Trainee and Scholarship Awardee focused on turning complex
-            technical architectures into practical business outcomes.
-          </p>
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#A4A8B0] md:text-lg">
+              Nathan Dava Arkananta — Presales Security (PSI Development Program, PT Packet Systems
+              Indonesia). Management Trainee and Scholarship Awardee focused on turning complex
+              technical architectures into practical business outcomes.
+            </p>
 
-          <div className="mt-10 flex flex-wrap items-center gap-4">
-            <a
-              href="mailto:nathandava20@gmail.com"
-              className="inline-flex items-center gap-2 rounded-[6px] bg-[#7EA8E6] px-5 py-3 text-sm font-medium text-[#16181D] transition-opacity hover:opacity-90"
-            >
-              <Mail className="h-4 w-4" />
-              Get in Touch
-            </a>
-            <a
-              href="https://linkedin.com/in/nathandava"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-[6px] border border-[#ECECEA]/15 px-5 py-3 text-sm font-medium text-[#ECECEA] transition-colors hover:border-[#ECECEA]/35"
-            >
-              LinkedIn Profile
-              <ArrowUpRight className="h-4 w-4 text-[#A4A8B0]" />
-            </a>
-          </div>
+            <div className="mt-10 flex flex-wrap items-center gap-4">
+              <a
+                href="mailto:nathandava20@gmail.com"
+                className="inline-flex items-center gap-2 rounded-[6px] bg-[#7EA8E6] px-5 py-3 text-sm font-medium text-[#16181D] transition-opacity hover:opacity-90"
+              >
+                <Mail className="h-4 w-4" />
+                Get in Touch
+              </a>
+              <a
+                href="https://linkedin.com/in/nathandava"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-2 rounded-[6px] border border-[#ECECEA]/15 px-5 py-3 text-sm font-medium text-[#ECECEA] transition-colors hover:border-[#ECECEA]/35"
+              >
+                LinkedIn Profile
+                <ArrowUpRight className="h-4 w-4 text-[#A4A8B0] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
+            </div>
+          </motion.div>
         </div>
       </section>
 
       {/* Capabilities */}
       <section id="capabilities" className="border-b border-[#ECECEA]/12 px-6 py-20">
         <div className="mx-auto max-w-6xl">
-          <div className="mb-12">
+          <FadeIn className="mb-12">
             <p className="text-xs font-medium uppercase tracking-wider text-[#A4A8B0]">
               Areas of Focus
             </p>
             <h2 className="mt-2 font-serif text-3xl tracking-tight text-[#ECECEA] md:text-4xl">
               Three disciplines connecting technical depth with business context.
             </h2>
-          </div>
+          </FadeIn>
 
           <div className="grid gap-6 md:grid-cols-3">
-            {CAPABILITIES.map((cap) => (
-              <div
-                key={cap.code}
-                className="flex flex-col justify-between rounded-[8px] border border-[#ECECEA]/12 bg-[#1C1F26] p-7"
-              >
+            {CAPABILITIES.map((cap, idx) => (
+              <FadeIn key={cap.code} delay={idx * 0.06}>
+                <div className="flex h-full flex-col justify-between rounded-[8px] border border-[#ECECEA]/12 bg-[#1C1F26] p-7 transition-colors hover:border-[#ECECEA]/25">
                 <div>
                   <span className="font-mono text-xs text-[#A4A8B0]">{cap.code}</span>
                   <h3 className="mt-3 font-serif text-2xl text-[#ECECEA]">{cap.title}</h3>
@@ -399,7 +438,8 @@ export default function Portfolio() {
                     </span>
                   ))}
                 </div>
-              </div>
+                </div>
+              </FadeIn>
             ))}
           </div>
         </div>
@@ -471,21 +511,19 @@ export default function Portfolio() {
       {/* Selected Work & Speaking */}
       <section id="work" className="border-b border-[#ECECEA]/12 px-6 py-20">
         <div className="mx-auto max-w-6xl">
-          <div className="mb-12">
+          <FadeIn className="mb-12">
             <p className="text-xs font-medium uppercase tracking-wider text-[#A4A8B0]">
               Selected Work &amp; Speaking
             </p>
             <h2 className="mt-2 font-serif text-3xl tracking-tight text-[#ECECEA] md:text-4xl">
               Research, enterprise presales, and human-centered speaking.
             </h2>
-          </div>
+          </FadeIn>
 
           <div className="grid gap-6 md:grid-cols-3">
-            {SELECTED_HIGHLIGHTS.map((item) => (
-              <article
-                key={item.id}
-                className="flex flex-col justify-between rounded-[8px] border border-[#ECECEA]/12 bg-[#1C1F26] p-6"
-              >
+            {SELECTED_HIGHLIGHTS.map((item, idx) => (
+              <FadeIn key={item.id} delay={idx * 0.06}>
+                <article className="flex h-full flex-col justify-between rounded-[8px] border border-[#ECECEA]/12 bg-[#1C1F26] p-6 transition-colors hover:border-[#ECECEA]/25">
                 <div>
                   <CardPhotoCarousel images={item.images} title={item.title} />
 
@@ -525,7 +563,8 @@ export default function Portfolio() {
                     ))}
                   </div>
                 </div>
-              </article>
+                </article>
+              </FadeIn>
             ))}
           </div>
         </div>
@@ -615,10 +654,10 @@ export default function Portfolio() {
               href="https://linkedin.com/in/nathandava"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-[6px] border border-[#ECECEA]/15 px-5 py-3 text-sm font-medium text-[#ECECEA] transition-colors hover:border-[#ECECEA]/35"
+              className="group inline-flex items-center gap-2 rounded-[6px] border border-[#ECECEA]/15 px-5 py-3 text-sm font-medium text-[#ECECEA] transition-colors hover:border-[#ECECEA]/35"
             >
               Connect on LinkedIn
-              <ArrowUpRight className="h-4 w-4 text-[#A4A8B0]" />
+              <ArrowUpRight className="h-4 w-4 text-[#A4A8B0] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
           </div>
         </div>
@@ -626,5 +665,6 @@ export default function Portfolio() {
 
       <Footer />
     </div>
+    </MotionConfig>
   )
 }
