@@ -26,31 +26,44 @@ const geistMono = Geist_Mono({
 })
 
 export const viewport: Viewport = {
-  themeColor: "#16181D",
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#16181D" },
+    { media: "(prefers-color-scheme: light)", color: "#F6F1E7" },
+  ],
   width: "device-width",
   initialScale: 1,
 }
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://nathandava.vercel.app"),
   title: {
-    default: "Nathan Dava Arkananta | Cyber Security & AI Architect",
+    default: "Nathan Dava Arkananta | Presales Security & AI",
     template: "%s | Nathan Dava Arkananta",
   },
   description:
-    "Strategic AI Architect operating at the convergence of Business Strategy, Technical Innovation, and Cyber Resilience.",
+    "Presales Security (PSI Development Program, PT Packet Systems Indonesia) bridging enterprise security, applied AI, and clear human communication.",
   keywords: [
-    "Cybersecurity",
-    "AI Architect",
-    "Threat Intelligence",
-    "GNN",
+    "Presales Security",
+    "Applied AI",
+    "Graph Neural Networks",
     "Explainable AI",
-    "Presales Strategy",
+    "PSI Development Program",
+    "AWANG-AI",
+    "TEDxTelkom University",
   ],
   authors: [{ name: "Nathan Dava Arkananta" }],
   icons: {
-    icon: "/macan-logo.png",
-    shortcut: "/macan-logo.png",
-    apple: "/macan-logo.png",
+    icon: "/icon.svg",
+    shortcut: "/icon.svg",
+    apple: "/icon.svg",
+  },
+  openGraph: {
+    title: "Nathan Dava Arkananta | Presales Security & AI",
+    description:
+      "Bridging enterprise security, applied AI, and clear human communication.",
+    url: "https://nathandava.vercel.app",
+    siteName: "Nathan Dava Arkananta",
+    type: "website",
   },
 }
 
@@ -63,8 +76,9 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${instrumentSerif.variable} ${geistSans.variable} ${geistMono.variable} dark scroll-smooth`}
+      suppressHydrationWarning
     >
-      <body className="font-sans antialiased bg-[#16181D] text-[#ECECEA] overflow-x-hidden selection:bg-[#7EA8E6] selection:text-[#16181D]">
+      <body className="font-sans antialiased bg-[var(--surface)] text-[var(--ink)] overflow-x-hidden selection:bg-[var(--accent)] selection:text-[var(--on-accent)] transition-colors duration-200">
         <main className="relative flex flex-col min-h-screen">{children}</main>
         <Analytics />
       </body>
