@@ -47,8 +47,10 @@ const CAPABILITIES = [
 const CASE_STUDIES = [
   {
     id: "CASE-01",
-    tag: "OJK 2nd Place · AML & Fraud",
+    tag: "Technical Architecture · GNN + xAI",
     title: "AWANG-AI",
+    image: "/images/ojk-forum.jpg",
+    imageAlt: "Nathan Dava presenting AWANG-AI at the OJK Innovation Paper Competition forum",
     summary:
       "Three-phase ensemble Graph Neural Network framework paired with SHAP & LIME explainability for auditable anti-money laundering detection.",
     metrics: [
@@ -59,27 +61,31 @@ const CASE_STUDIES = [
   },
   {
     id: "CASE-02",
-    tag: "RegTech · ESG Compliance",
-    title: "CarbonChain AI",
+    tag: "National Recognition · OJK 2025",
+    title: "OJK Innovation Paper",
+    image: "/images/ojk-speaker.jpg",
+    imageAlt: "Nathan Dava speaking at the OJK Innovation Paper Competition Inspirational Story session",
     summary:
-      "Automated carbon tax and Scope 1–3 emissions compliance platform engineered for enterprise asset tracking and audit readiness.",
+      "Awarded 2nd Place nationally at OJK Innovation Paper Competition and invited to deliver the Inspirational Story session in Bali (Aug 2025).",
     metrics: [
-      { label: "Audit Efficiency (illustrative)", value: "+40%", highlight: false },
-      { label: "Emission Coverage", value: "Scope 1–3", highlight: false },
+      { label: "National Standing (OJK 2025)", value: "2nd Place", highlight: false },
+      { label: "Executive Forum (Bali)", value: "Aug 2025", highlight: false },
     ],
-    stack: ["ESG", "Automation", "Compliance"],
+    stack: ["Financial RegTech", "Policy Pitch", "AML"],
   },
   {
     id: "CASE-03",
-    tag: "Enterprise · RevOps",
-    title: "AI Sales Intelligence",
+    tag: "Student Speaker · TEDx 2026",
+    title: "TEDxTelkom University",
+    image: "/images/tedx-stage.jpg",
+    imageAlt: "Nathan Dava delivering his talk on stage at TEDxTelkom University",
     summary:
-      "Predictive revenue operations model aligning technical presales discovery with enterprise security architecture deals.",
+      "Challenging metric-driven comparison and performative success in tech culture: \"Kita lebih dari 'metrik', kita manusia — fewer performances, real presence.\"",
     metrics: [
-      { label: "Win Rate Lift (vs. baseline)", value: ">140%", highlight: false },
-      { label: "Modeled ROI (illustrative)", value: "280%", highlight: false },
+      { label: "Role (Telkom University)", value: "Speaker", highlight: false },
+      { label: "Core Thesis (2026 Talk)", value: "Human > Metric", highlight: false },
     ],
-    stack: ["Predictive AI", "Presales", "B2B Funnel"],
+    stack: ["Public Speaking", "Social Infrastructure", "Human-Centered Tech"],
   },
 ]
 
@@ -319,7 +325,7 @@ function PortfolioContent() {
           <div className="rounded-[8px] border border-[#ECECEA]/12 bg-[#1C1F26] p-4">
             <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[6px] border border-[#ECECEA]/10">
               <Image
-                src="/personal-image.png"
+                src="/images/profile-whatsapp.jpg"
                 alt="Nathan Dava Arkananta"
                 fill
                 className="object-cover object-top"
@@ -381,10 +387,10 @@ function PortfolioContent() {
         <div className="mx-auto max-w-6xl">
           <div className="mb-12">
             <p className="text-xs font-medium uppercase tracking-wider text-[#A4A8B0]">
-              Selected Work
+              Selected Work &amp; Speaking
             </p>
             <h2 className="mt-2 font-serif text-3xl tracking-tight text-[#ECECEA] md:text-4xl">
-              Applied AI and compliance frameworks built for regulated environments.
+              AI research, national regulatory recognition, and human-centered speaking.
             </h2>
           </div>
 
@@ -392,15 +398,24 @@ function PortfolioContent() {
             {CASE_STUDIES.map((project) => (
               <article
                 key={project.id}
-                className="flex flex-col justify-between rounded-[8px] border border-[#ECECEA]/12 bg-[#1C1F26] p-7"
+                className="flex flex-col justify-between rounded-[8px] border border-[#ECECEA]/12 bg-[#1C1F26] p-6"
               >
                 <div>
+                  <div className="relative mb-5 aspect-video w-full overflow-hidden rounded-[6px] border border-[#ECECEA]/10">
+                    <Image
+                      src={project.image}
+                      alt={project.imageAlt}
+                      fill
+                      className="object-cover object-top"
+                    />
+                  </div>
+
                   <div className="flex items-center justify-between gap-2 text-xs text-[#A4A8B0]">
                     <span className="font-mono">{project.id}</span>
                     <span>{project.tag}</span>
                   </div>
 
-                  <h3 className="mt-4 font-serif text-2xl text-[#ECECEA]">{project.title}</h3>
+                  <h3 className="mt-3 font-serif text-2xl text-[#ECECEA]">{project.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-[#A4A8B0]">{project.summary}</p>
                 </div>
 
