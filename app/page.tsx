@@ -30,24 +30,24 @@ const NAV_ITEMS = [
 const CAPABILITIES = [
   {
     code: "01",
-    title: "Security Presales & Architecture",
+    title: "Security Presales & Discovery",
     summary:
-      "Translating enterprise risk into practical security architectures, technical PoCs, and clear executive proposals.",
+      "Turning messy enterprise security problems into clear architectures, realistic PoCs, and proposals that actually make sense to non-engineers.",
     items: ["Technical Discovery", "SOCRadar & SIEM", "Solution Design"],
   },
   {
     code: "02",
-    title: "Governance & Risk Alignment",
+    title: "Governance & Risk",
     summary:
-      "Connecting compliance standards with day-to-day operations so security supports delivery rather than slowing it down.",
+      "Making compliance and risk frameworks useful in real life, so security helps teams ship instead of just saying no.",
     items: ["ISO/IEC 27001:2022", "GRC", "Risk Assessment"],
   },
   {
     code: "03",
-    title: "Applied AI & Explainability",
+    title: "AI Orchestration & Context Eng",
     summary:
-      "Designing transparent machine learning models where every risk score can be audited and understood by decision makers.",
-    items: ["Graph Neural Networks", "SHAP / LIME", "Python"],
+      "Building agentic workflows, custom skills, and explainable ML prototypes where humans stay firmly in the loop.",
+    items: ["Context Engineering", "Agentic Workflows", "GNN · SHAP/LIME"],
   },
 ]
 
@@ -191,11 +191,11 @@ const SYSTEM_NODES = [
   },
   {
     id: "ai",
-    label: "Applied AI",
-    sub: "GNN · SHAP/LIME",
+    label: "AI Orchestration",
+    sub: "Context · Agents",
     y: 200,
     cy: 224,
-    detail: "AWANG-AI (OJK 2025, 2nd Place) — 92% PoC precision with auditable xAI.",
+    detail: "Context engineering, agentic workflows, and AWANG-AI (OJK 2025, 2nd Place).",
     target: "work",
   },
 ] as const
@@ -536,11 +536,10 @@ function PullQuoteBand() {
     >
       <motion.div style={{ y, opacity }} className="mx-auto max-w-4xl text-center">
         <p className="font-serif text-2xl leading-[1.3] tracking-tight text-[var(--ink)] sm:text-3xl md:text-4xl">
-          “Good architecture—and honest speaking—starts when we stop performing behind metrics and
-          design for the people actually using the system.”
+          “Models score risk. People live with it. We are more than numbers, we are human.”
         </p>
         <p className="mt-5 font-mono text-xs uppercase tracking-wider text-[var(--ink-muted)]">
-          Field Observation · Security Presales &amp; TEDxTelkom University
+          On Risk, AI &amp; Humanity · TEDxTelkom University
         </p>
       </motion.div>
     </section>
@@ -721,13 +720,14 @@ export default function Portfolio() {
               </div>
 
               <h1 className="font-serif text-4xl leading-[1.08] tracking-tight text-[var(--ink)] sm:text-5xl md:text-6xl">
-                Architecting enterprise security, applied AI, and honest dialogue on stage.
+                Security presales, AI orchestration, and honest conversations on stage.
               </h1>
 
               <p className="mt-6 max-w-xl text-base leading-relaxed text-[var(--ink-muted)] md:text-lg">
-                Nathan Dava Arkananta — Currently Architect of Change (Presales Security, PSI
-                Development Program) at PT Packet Systems Indonesia (Logicalis), and TEDxTelkom
-                University Speaker translating technical complexity into grounded observations.
+                Hi, I&apos;m Nathan — currently an Architect of Change (Presales Security, PSI
+                Development Program) at PT Packet Systems Indonesia (Logicalis). A cybersecurity
+                enthusiast who enjoys wiring up AI agent workflows, breaking down risk, and talking
+                openly about the human side of tech.
               </p>
 
               <div className="mt-10 flex flex-wrap items-center gap-4">
@@ -826,40 +826,57 @@ export default function Portfolio() {
 
             <div>
               <p className="text-xs font-medium uppercase tracking-wider text-[var(--ink-muted)]">
-                Profile
+                About Me
               </p>
               <h2 className="mt-2 font-serif text-3xl tracking-tight text-[var(--ink)] md:text-4xl">
-                Engineering clarity between technical depth and real-world context.
+                Curious by default, grounded in real work, allergic to corporate fluff.
               </h2>
 
               <div className="mt-6 space-y-4 border-l-2 border-[var(--border-hairline)] pl-5 text-base leading-relaxed text-[var(--ink-muted)]">
                 <p>
-                  Trained in Informatics at Telkom University, my work sits at the intersection of{" "}
-                  <span className="text-[var(--ink)]">Security Presales</span>,{" "}
-                  <span className="text-[var(--ink)]">Applied AI</span>, and{" "}
-                  <span className="text-[var(--ink)]">Enterprise Solution Design</span>.
+                  I studied Informatics at Telkom University and somehow ended up right where{" "}
+                  <span className="text-[var(--ink)]">cybersecurity</span>,{" "}
+                  <span className="text-[var(--ink)]">AI orchestration</span>, and{" "}
+                  <span className="text-[var(--ink)]">people</span> collide. Right now, I&apos;m in
+                  the PSI Development Program at PT Packet Systems Indonesia (Logicalis) as a
+                  Presales Security Management Trainee and Scholarship Awardee.
                 </p>
                 <p>
-                  Whether presenting fraud-detection research to financial regulators, speaking on a
-                  TEDx stage about human connection beyond metrics, or scoping security architectures
-                  in the PSI Development Program at PT Packet Systems Indonesia, my focus stays the
-                  same: listen carefully, design clearly, and solve problems that matter.
+                  I don&apos;t pretend to have all the answers. I just enjoy figuring out how
+                  systems break, designing context pipelines and AI agent workflows to work smarter,
+                  and occasionally stepping onto a stage like TEDx to talk about what happens behind
+                  the numbers we chase.
                 </p>
               </div>
 
               <div className="mt-8 grid gap-4 sm:grid-cols-3">
                 <div className="rounded-[6px] border border-[var(--border-hairline)] bg-[var(--surface-elevated)] p-4">
-                  <div className="text-xs text-[var(--ink-muted)]">Location</div>
+                  <div className="text-xs text-[var(--ink-muted)]">Based in</div>
                   <div className="mt-1 font-mono text-sm text-[var(--ink)]">Jakarta, ID</div>
                 </div>
                 <div className="rounded-[6px] border border-[var(--border-hairline)] bg-[var(--surface-elevated)] p-4">
-                  <div className="text-xs text-[var(--ink-muted)]">Technical Stack</div>
-                  <div className="mt-1 font-mono text-sm text-[var(--ink)]">Python · PyTorch · Cloud</div>
+                  <div className="text-xs text-[var(--ink-muted)]">AI &amp; Tech Stack</div>
+                  <div className="mt-1 font-mono text-sm text-[var(--ink)]">
+                    Context Eng · Agentic AI · Python
+                  </div>
                 </div>
                 <div className="rounded-[6px] border border-[var(--border-hairline)] bg-[var(--surface-elevated)] p-4">
-                  <div className="text-xs text-[var(--ink-muted)]">Current Focus</div>
-                  <div className="mt-1 text-sm text-[var(--ink)]">Security Presales &amp; Architecture</div>
+                  <div className="text-xs text-[var(--ink-muted)]">Interests</div>
+                  <div className="mt-1 text-sm text-[var(--ink)]">
+                    Cybersecurity · Speaking · Diagrams
+                  </div>
                 </div>
+              </div>
+
+              <div className="mt-6 rounded-[6px] border border-[var(--border-hairline)] bg-[var(--surface-elevated)] p-4">
+                <div className="text-xs font-medium uppercase tracking-wider text-[var(--ink-muted)]">
+                  A Few Honest Notes
+                </div>
+                <ul className="mt-2.5 space-y-1.5 text-sm text-[var(--ink-muted)]">
+                  <li>— Built and orchestrated this site using custom AI agent skills and design rules.</li>
+                  <li>— Prefers straightforward conversations over performative LinkedIn humble-brags.</li>
+                  <li>— Happiest when turning a messy security architecture into one clear diagram.</li>
+                </ul>
               </div>
             </div>
           </div>
