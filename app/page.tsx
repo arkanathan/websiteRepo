@@ -768,35 +768,33 @@ function SlimeLoader({
 }) {
   const [phase, setPhase] = useState<"walk" | "drop">("walk")
   const [captionIndex, setCaptionIndex] = useState(0)
-  const captions = ["Brewing tea...", "Hopping over...", "Almost there..."]
+  const captions = ["Brewing tea...", "Almost there..."]
 
   useEffect(() => {
-    const t1 = setTimeout(() => setCaptionIndex(1), 1600)
-    const t2 = setTimeout(() => setCaptionIndex(2), 3200)
-    const t3 = setTimeout(() => {
+    const t1 = setTimeout(() => setCaptionIndex(1), 1150)
+    const t2 = setTimeout(() => {
       setPhase("drop")
       onStartDrop()
-    }, 4300)
-    const t4 = setTimeout(() => onFinish(), 5150)
+    }, 2350)
+    const t3 = setTimeout(() => onFinish(), 2720)
     return () => {
       clearTimeout(t1)
       clearTimeout(t2)
       clearTimeout(t3)
-      clearTimeout(t4)
     }
   }, [onFinish, onStartDrop])
 
   const handleSkip = () => {
     setPhase("drop")
     onStartDrop()
-    setTimeout(onFinish, 360)
+    setTimeout(onFinish, 220)
   }
 
   return (
     <motion.div
       initial={{ y: 0 }}
       exit={{ y: "100%" }}
-      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
       className="fixed inset-0 z-[200] flex flex-col items-center justify-center bg-[#16181D] text-[#ECECEA]"
       role="status"
       aria-label="Loading Nathan Dava portfolio"
@@ -804,36 +802,36 @@ function SlimeLoader({
       <div className="relative flex h-48 w-80 flex-col items-center justify-center">
         {/* Track floor line (ends on right so slime drops off the edge) */}
         <motion.div
-          animate={{ opacity: phase === "drop" ? 0.25 : 1 }}
-          transition={{ duration: 0.25 }}
+          animate={{ opacity: phase === "drop" ? 0.2 : 1 }}
+          transition={{ duration: 0.18 }}
           className="absolute bottom-14 left-6 right-12 h-[1.5px] bg-[#ECECEA]/20"
         />
 
-        {/* Hopping / Falling Slime */}
+        {/* Snappy Anime-Style Hopping / Fast-Drop Slime */}
         <motion.div
-          initial={{ x: -112, y: 0 }}
+          initial={{ x: -116, y: 0 }}
           animate={
             phase === "walk"
               ? {
-                  x: [-112, -84, -56, -28, 0, 28, 56, 84, 112],
-                  y: [0, -26, 0, -26, 0, -26, 0, -26, 0],
-                  scaleX: [1.08, 0.92, 1.08, 0.92, 1.08, 0.92, 1.08, 0.92, 1.05],
-                  scaleY: [0.9, 1.1, 0.9, 1.1, 0.9, 1.1, 0.9, 1.1, 0.94],
-                  rotate: [0, 7, 0, 7, 0, 7, 0, 7, 4],
+                  x: [-116, -93, -70, -47, -24, -1, 22, 45, 68, 91, 114],
+                  y: [0, -38, 0, -38, 0, -38, 0, -38, 0, -38, 0],
+                  scaleX: [1.22, 0.86, 1.2, 0.86, 1.2, 0.86, 1.2, 0.86, 1.2, 0.86, 1.15],
+                  scaleY: [0.78, 1.18, 0.8, 1.18, 0.8, 1.18, 0.8, 1.18, 0.8, 1.18, 0.85],
+                  rotate: [-3, 10, -2, 10, -2, 10, -2, 10, -2, 10, 4],
                 }
               : {
-                  x: 124,
-                  y: [0, 170],
-                  scaleX: 0.88,
-                  scaleY: 1.18,
-                  rotate: 10,
+                  x: 128,
+                  y: [0, 210],
+                  scaleX: 0.82,
+                  scaleY: 1.28,
+                  rotate: 14,
                   opacity: [1, 1, 0],
                 }
           }
           transition={
             phase === "walk"
-              ? { duration: 4.2, ease: "linear" }
-              : { duration: 0.65, ease: [0.55, 0, 1, 0.45] }
+              ? { duration: 2.3, ease: "linear" }
+              : { duration: 0.36, ease: [0.6, 0, 1, 0.45] }
           }
           className="relative z-10 mb-6"
         >
@@ -845,13 +843,13 @@ function SlimeLoader({
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: 0.18 }}
+                transition={{ duration: 0.12 }}
                 className="pointer-events-none absolute -top-12 left-1/2 h-12 w-16 -translate-x-1/2"
                 aria-hidden="true"
               >
-                <line x1="16" y1="6" x2="16" y2="36" stroke="#ECECEA" strokeOpacity="0.5" strokeWidth="1.5" strokeLinecap="round" />
-                <line x1="32" y1="2" x2="32" y2="46" stroke="#7EA8E6" strokeOpacity="0.9" strokeWidth="1.75" strokeLinecap="round" />
-                <line x1="48" y1="10" x2="48" y2="38" stroke="#ECECEA" strokeOpacity="0.5" strokeWidth="1.5" strokeLinecap="round" />
+                <line x1="16" y1="4" x2="16" y2="38" stroke="#ECECEA" strokeOpacity="0.55" strokeWidth="1.5" strokeLinecap="round" />
+                <line x1="32" y1="0" x2="32" y2="48" stroke="#7EA8E6" strokeOpacity="0.95" strokeWidth="1.8" strokeLinecap="round" />
+                <line x1="48" y1="8" x2="48" y2="40" stroke="#ECECEA" strokeOpacity="0.55" strokeWidth="1.5" strokeLinecap="round" />
               </motion.svg>
             )}
           </AnimatePresence>
@@ -880,7 +878,7 @@ function SlimeLoader({
       </div>
 
       <p className="mt-2 font-mono text-sm tracking-wide text-[#B8BCC4]">
-        {phase === "drop" ? "Dropping in..." : captions[captionIndex]}
+        {phase === "drop" ? "Dropping in!" : captions[captionIndex]}
       </p>
 
       <button
