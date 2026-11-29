@@ -20,8 +20,8 @@ import { TIMELINE } from "@/lib/data"
 
 const NAV_ITEMS = [
   { id: "overview", label: "Overview" },
+  { id: "profile", label: "About" },
   { id: "capabilities", label: "Focus" },
-  { id: "profile", label: "Profile" },
   { id: "work", label: "Work & Speaking" },
   { id: "experience", label: "Experience" },
   { id: "contact", label: "Contact" },
@@ -34,8 +34,8 @@ const CAPABILITIES = [
     image: "/images/focus-presales.jpg",
     imageAlt: "Hand-drawn editorial illustration of a compass, shield, and folded map",
     summary:
-      "Turning messy enterprise security problems into clear architectures, realistic PoCs, and proposals that actually make sense to non-engineers.",
-    items: ["Technical Discovery", "SOCRadar & SIEM", "Solution Design"],
+      "Bridging Network Security (securing how enterprise traffic moves) and SOC Security (how teams monitor, detect, and respond) into realistic architectures and PoCs.",
+    items: ["Network Security", "SOC Security", "Solution Design"],
   },
   {
     code: "02",
@@ -712,7 +712,7 @@ function OffTheClockSection() {
                   {selected.range} · {selected.hours}h
                 </span>
               </div>
-              <p className="mt-1 text-xs leading-relaxed text-[var(--ink-muted)]">
+              <p className="mt-1 text-sm leading-relaxed text-[var(--ink-muted)]">
                 {selected.note}
               </p>
             </div>
@@ -735,82 +735,128 @@ function OffTheClockSection() {
   )
 }
 
-function SlimeLoader({ onFinish }: { onFinish: () => void }) {
-  const [phase, setPhase] = useState<"bounce" | "drop">("bounce")
+function LineArtSlime({ className = "h-5 w-6" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 32 24" className={className} aria-hidden="true">
+      <path
+        d="M16 3C9 3 4 10 4 16.5c0 4 5 5.5 12 5.5s12-1.5 12-5.5C28 10 23 3 16 3z"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M9.5 10.5c1-2 2.6-3.5 4.5-4.2"
+        fill="none"
+        stroke="currentColor"
+        strokeOpacity="0.55"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+      />
+      <circle cx="12.5" cy="14" r="1.1" fill="currentColor" />
+      <circle cx="19.5" cy="14" r="1.1" fill="currentColor" />
+    </svg>
+  )
+}
+
+function SlimeLoader({
+  onStartDrop,
+  onFinish,
+}: {
+  onStartDrop: () => void
+  onFinish: () => void
+}) {
+  const [phase, setPhase] = useState<"walk" | "drop">("walk")
   const [captionIndex, setCaptionIndex] = useState(0)
-  const captions = ["Brewing tea...", "Warming up workflows...", "Ready."]
+  const captions = ["Brewing tea...", "Hopping over...", "Almost there..."]
 
   useEffect(() => {
-    const t1 = setTimeout(() => setCaptionIndex(1), 1700)
-    const t2 = setTimeout(() => setCaptionIndex(2), 3400)
-    const t3 = setTimeout(() => setPhase("drop"), 4500)
-    const t4 = setTimeout(() => onFinish(), 5400)
+    const t1 = setTimeout(() => setCaptionIndex(1), 1600)
+    const t2 = setTimeout(() => setCaptionIndex(2), 3200)
+    const t3 = setTimeout(() => {
+      setPhase("drop")
+      onStartDrop()
+    }, 4300)
+    const t4 = setTimeout(() => onFinish(), 5150)
     return () => {
       clearTimeout(t1)
       clearTimeout(t2)
       clearTimeout(t3)
       clearTimeout(t4)
     }
-  }, [onFinish])
+  }, [onFinish, onStartDrop])
 
   const handleSkip = () => {
     setPhase("drop")
-    setTimeout(onFinish, 420)
+    onStartDrop()
+    setTimeout(onFinish, 360)
   }
 
   return (
     <motion.div
       initial={{ y: 0 }}
       exit={{ y: "100%" }}
-      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       className="fixed inset-0 z-[200] flex flex-col items-center justify-center bg-[#16181D] text-[#ECECEA]"
       role="status"
       aria-label="Loading Nathan Dava portfolio"
     >
-      <div className="relative flex h-44 w-44 flex-col items-center justify-center">
-        {/* Falling motion lines (visible during drop phase) */}
-        <AnimatePresence>
-          {phase === "drop" && (
-            <motion.svg
-              viewBox="0 0 80 60"
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 12 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.25 }}
-              className="pointer-events-none absolute top-0 h-14 w-20"
-              aria-hidden="true"
-            >
-              <line x1="22" y1="6" x2="22" y2="38" stroke="#ECECEA" strokeOpacity="0.45" strokeWidth="1.5" strokeLinecap="round" />
-              <line x1="40" y1="2" x2="40" y2="48" stroke="#7EA8E6" strokeOpacity="0.85" strokeWidth="1.75" strokeLinecap="round" />
-              <line x1="58" y1="10" x2="58" y2="40" stroke="#ECECEA" strokeOpacity="0.45" strokeWidth="1.5" strokeLinecap="round" />
-            </motion.svg>
-          )}
-        </AnimatePresence>
-
-        {/* Bouncing / Falling Slime */}
+      <div className="relative flex h-48 w-80 flex-col items-center justify-center">
+        {/* Track floor line (ends on right so slime drops off the edge) */}
         <motion.div
+          animate={{ opacity: phase === "drop" ? 0.25 : 1 }}
+          transition={{ duration: 0.25 }}
+          className="absolute bottom-14 left-6 right-12 h-[1.5px] bg-[#ECECEA]/20"
+        />
+
+        {/* Hopping / Falling Slime */}
+        <motion.div
+          initial={{ x: -112, y: 0 }}
           animate={
-            phase === "bounce"
+            phase === "walk"
               ? {
-                  y: [0, -28, 0],
-                  scaleX: [1.06, 0.94, 1.06],
-                  scaleY: [0.92, 1.08, 0.92],
+                  x: [-112, -84, -56, -28, 0, 28, 56, 84, 112],
+                  y: [0, -26, 0, -26, 0, -26, 0, -26, 0],
+                  scaleX: [1.08, 0.92, 1.08, 0.92, 1.08, 0.92, 1.08, 0.92, 1.05],
+                  scaleY: [0.9, 1.1, 0.9, 1.1, 0.9, 1.1, 0.9, 1.1, 0.94],
+                  rotate: [0, 7, 0, 7, 0, 7, 0, 7, 4],
                 }
               : {
-                  y: [0, 140],
+                  x: 124,
+                  y: [0, 170],
                   scaleX: 0.88,
                   scaleY: 1.18,
+                  rotate: 10,
                   opacity: [1, 1, 0],
                 }
           }
           transition={
-            phase === "bounce"
-              ? { repeat: Infinity, duration: 0.95, ease: "easeInOut" }
-              : { duration: 0.7, ease: [0.55, 0, 1, 0.45] }
+            phase === "walk"
+              ? { duration: 4.2, ease: "linear" }
+              : { duration: 0.65, ease: [0.55, 0, 1, 0.45] }
           }
-          className="relative z-10"
+          className="relative z-10 mb-6"
         >
-          <svg viewBox="0 0 80 64" className="h-16 w-20" aria-hidden="true">
+          {/* Vertical falling lines trailing above slime during drop */}
+          <AnimatePresence>
+            {phase === "drop" && (
+              <motion.svg
+                viewBox="0 0 64 52"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.18 }}
+                className="pointer-events-none absolute -top-12 left-1/2 h-12 w-16 -translate-x-1/2"
+                aria-hidden="true"
+              >
+                <line x1="16" y1="6" x2="16" y2="36" stroke="#ECECEA" strokeOpacity="0.5" strokeWidth="1.5" strokeLinecap="round" />
+                <line x1="32" y1="2" x2="32" y2="46" stroke="#7EA8E6" strokeOpacity="0.9" strokeWidth="1.75" strokeLinecap="round" />
+                <line x1="48" y1="10" x2="48" y2="38" stroke="#ECECEA" strokeOpacity="0.5" strokeWidth="1.5" strokeLinecap="round" />
+              </motion.svg>
+            )}
+          </AnimatePresence>
+
+          <svg viewBox="0 0 80 64" className="h-14 w-[70px]" aria-hidden="true">
             <path
               d="M40 8C22 8 10 26 10 43c0 11 13 15 30 15s30-4 30-15C70 26 58 8 40 8z"
               fill="#7EA8E6"
@@ -826,31 +872,21 @@ function SlimeLoader({ onFinish }: { onFinish: () => void }) {
               strokeWidth="2"
               strokeLinecap="round"
             />
-            <circle cx="31" cy="37" r="2.6" fill="#16181D" />
-            <circle cx="49" cy="37" r="2.6" fill="#16181D" />
+            {/* Eyes looking slightly right */}
+            <circle cx="35" cy="37" r="2.6" fill="#16181D" />
+            <circle cx="52" cy="37" r="2.6" fill="#16181D" />
           </svg>
         </motion.div>
-
-        {/* Floor hairline (fades out when slime drops) */}
-        <motion.div
-          animate={{ opacity: phase === "drop" ? 0 : 1, scaleX: phase === "bounce" ? [1, 0.72, 1] : 0.4 }}
-          transition={
-            phase === "bounce"
-              ? { repeat: Infinity, duration: 0.95, ease: "easeInOut" }
-              : { duration: 0.25 }
-          }
-          className="mt-2 h-[2px] w-16 rounded-full bg-[#ECECEA]/20"
-        />
       </div>
 
-      <p className="mt-4 font-mono text-xs tracking-wide text-[#A4A8B0]">
+      <p className="mt-2 font-mono text-sm tracking-wide text-[#B8BCC4]">
         {phase === "drop" ? "Dropping in..." : captions[captionIndex]}
       </p>
 
       <button
         type="button"
         onClick={handleSkip}
-        className="fixed right-6 bottom-6 rounded-[6px] border border-[#ECECEA]/15 px-3 py-1.5 font-mono text-xs text-[#A4A8B0] transition-colors hover:border-[#7EA8E6] hover:text-[#ECECEA]"
+        className="fixed right-6 bottom-6 rounded-[6px] border border-[#ECECEA]/15 px-3.5 py-1.5 font-mono text-xs text-[#B8BCC4] transition-colors hover:border-[#7EA8E6] hover:text-[#ECECEA]"
       >
         Skip
       </button>
@@ -870,15 +906,18 @@ function PullQuoteBand() {
   return (
     <section
       ref={ref}
-      className="border-b border-[var(--border-hairline)] bg-[var(--surface-elevated)] px-6 py-20 md:py-28 transition-colors duration-200"
+      className="border-b border-[var(--border-hairline)] bg-[var(--surface-elevated)] px-6 py-24 md:py-32 transition-colors duration-200"
     >
       <motion.div style={{ y, opacity }} className="mx-auto max-w-4xl text-center">
-        <p className="font-serif text-2xl leading-[1.32] tracking-tight text-[var(--ink)] sm:text-3xl md:text-4xl">
+        <div className="mb-5 flex justify-center text-[var(--accent)]">
+          <LineArtSlime className="h-6 w-8" />
+        </div>
+        <p className="font-serif text-3xl leading-[1.28] tracking-tight text-[var(--ink)] sm:text-4xl md:text-[2.75rem]">
           “Security guards the system and AI scales the work, yet we are more than{" "}
           <strong className="font-sans font-semibold italic text-[var(--accent)]">just</strong>{" "}
           metrics on a screen — we are people with real stories, meant to connect.”
         </p>
-        <p className="mt-5 font-mono text-xs uppercase tracking-wider text-[var(--ink-muted)]">
+        <p className="mt-6 font-mono text-xs uppercase tracking-wider text-[var(--ink-muted)]">
           On Security, AI &amp; Humanity · TEDxTelkom University
         </p>
       </motion.div>
@@ -888,6 +927,7 @@ function PullQuoteBand() {
 
 export default function Portfolio() {
   const [showLoader, setShowLoader] = useState(false)
+  const [loaderDropping, setLoaderDropping] = useState(false)
   const [activeSection, setActiveSection] = useState("overview")
   const [navOpen, setNavOpen] = useState(false)
   const [register, setRegister] = useState<"stage" | "editorial">("stage")
@@ -914,6 +954,7 @@ export default function Portfolio() {
       // ignore storage errors
     }
     setShowLoader(false)
+    setLoaderDropping(false)
   }
 
   useEffect(() => {
@@ -970,10 +1011,22 @@ export default function Portfolio() {
   return (
     <MotionConfig reducedMotion="user">
       <AnimatePresence>
-        {showLoader && <SlimeLoader onFinish={finishLoader} />}
+        {showLoader && (
+          <SlimeLoader
+            onStartDrop={() => setLoaderDropping(true)}
+            onFinish={finishLoader}
+          />
+        )}
       </AnimatePresence>
 
-      <div className="min-h-screen bg-[var(--surface)] text-[var(--ink)] transition-colors duration-200">
+      <motion.div
+        animate={{
+          y: showLoader && !loaderDropping ? -48 : 0,
+          opacity: showLoader && !loaderDropping ? 0.25 : 1,
+        }}
+        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+        className="min-h-screen bg-[var(--surface)] text-[var(--ink)] transition-colors duration-200"
+      >
         {/* Header */}
         <header className="sticky top-0 z-50 border-b border-[var(--border-hairline)] bg-[var(--surface)] transition-colors duration-200">
           <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
@@ -1083,7 +1136,7 @@ export default function Portfolio() {
                 <span>Open to collaboration · Jakarta, Indonesia</span>
               </div>
 
-              <h1 className="font-serif text-4xl leading-[1.08] tracking-tight text-[var(--ink)] sm:text-5xl md:text-6xl">
+              <h1 className="font-serif text-5xl leading-[1.04] tracking-tight text-[var(--ink)] sm:text-6xl md:text-7xl">
                 Security presales, AI orchestration, and honest conversations on stage.
               </h1>
 
@@ -1124,54 +1177,7 @@ export default function Portfolio() {
           </div>
         </section>
 
-        {/* Capabilities */}
-        <section id="capabilities" className="border-b border-[var(--border-hairline)] px-6 py-20">
-          <div className="mx-auto max-w-6xl">
-            <FadeIn className="mb-12">
-              <p className="text-xs font-medium uppercase tracking-wider text-[var(--ink-muted)]">
-                Areas of Focus
-              </p>
-              <h2 className="mt-2 font-serif text-3xl tracking-tight text-[var(--ink)] md:text-4xl">
-                Three disciplines connecting technical depth with business context.
-              </h2>
-            </FadeIn>
-
-            <div className="grid gap-6 md:grid-cols-3">
-              {CAPABILITIES.map((cap, idx) => (
-                <FadeIn key={cap.code} delay={idx * 0.06}>
-                  <div className="flex h-full flex-col justify-between rounded-[8px] border border-[var(--border-hairline)] bg-[var(--surface-elevated)] p-7 transition-colors hover:border-[var(--ink-muted)]">
-                    <div>
-                      <div className="relative mb-5 aspect-video w-full overflow-hidden rounded-[6px] border border-[var(--border-hairline)] bg-[#16181D]">
-                        <Image
-                          src={cap.image}
-                          alt={cap.imageAlt}
-                          fill
-                          className="object-cover object-center"
-                        />
-                      </div>
-                      <span className="font-mono text-xs text-[var(--ink-muted)]">{cap.code}</span>
-                      <h3 className="mt-2 font-serif text-2xl text-[var(--ink)]">{cap.title}</h3>
-                      <p className="mt-3 text-sm leading-relaxed text-[var(--ink-muted)]">{cap.summary}</p>
-                    </div>
-
-                    <div className="mt-6 flex flex-wrap gap-2 border-t border-[var(--border-hairline)] pt-5">
-                      {cap.items.map((item) => (
-                        <span
-                          key={item}
-                          className="rounded-[4px] border border-[var(--border-hairline)] px-2.5 py-1 font-mono text-xs text-[var(--ink)]"
-                        >
-                          {item}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </FadeIn>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Profile */}
+        {/* Profile (About Me) */}
         <section id="profile" className="border-b border-[var(--border-hairline)] px-6 py-20">
           <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[320px_1fr] lg:items-start">
             <div className="rounded-[8px] border border-[var(--border-hairline)] bg-[var(--surface-elevated)] p-4">
@@ -1199,11 +1205,11 @@ export default function Portfolio() {
               <p className="text-xs font-medium uppercase tracking-wider text-[var(--ink-muted)]">
                 About Me
               </p>
-              <h2 className="mt-2 font-serif text-3xl tracking-tight text-[var(--ink)] md:text-4xl">
+              <h2 className="mt-2 font-serif text-3xl leading-[1.1] tracking-tight text-[var(--ink)] md:text-5xl">
                 Curious by default, energized by connecting with people.
               </h2>
 
-              <div className="mt-6 space-y-4 border-l-2 border-[var(--border-hairline)] pl-5 text-base leading-relaxed text-[var(--ink-muted)]">
+              <div className="mt-6 space-y-4 border-l-2 border-[var(--border-hairline)] pl-5 text-base leading-relaxed text-[var(--ink-muted)] md:text-[17px]">
                 <p>
                   I studied Informatics at Telkom University and found my sweet spot where{" "}
                   <span className="text-[var(--ink)]">cybersecurity</span>,{" "}
@@ -1241,8 +1247,57 @@ export default function Portfolio() {
           </div>
         </section>
 
-        {/* Off the Clock (Visual Fun Facts & Illustration) */}
+        {/* Off the Clock (Visual Fun Facts & 24-Hour Rhythm) */}
         <OffTheClockSection />
+
+        {/* Capabilities (Areas of Focus) */}
+        <section id="capabilities" className="border-b border-[var(--border-hairline)] px-6 py-20">
+          <div className="mx-auto max-w-6xl">
+            <FadeIn className="mb-12">
+              <p className="text-xs font-medium uppercase tracking-wider text-[var(--ink-muted)]">
+                Areas of Focus
+              </p>
+              <h2 className="mt-2 font-serif text-3xl leading-[1.1] tracking-tight text-[var(--ink)] md:text-5xl">
+                Three disciplines connecting technical depth with business context.
+              </h2>
+            </FadeIn>
+
+            <div className="grid gap-6 md:grid-cols-3">
+              {CAPABILITIES.map((cap, idx) => (
+                <FadeIn key={cap.code} delay={idx * 0.06}>
+                  <div className="flex h-full flex-col justify-between rounded-[8px] border border-[var(--border-hairline)] bg-[var(--surface-elevated)] p-7 transition-colors hover:border-[var(--ink-muted)]">
+                    <div>
+                      <div className="relative mb-5 aspect-video w-full overflow-hidden rounded-[6px] border border-[var(--border-hairline)] bg-[#16181D]">
+                        <Image
+                          src={cap.image}
+                          alt={cap.imageAlt}
+                          fill
+                          className="object-cover object-center"
+                        />
+                      </div>
+                      <span className="font-mono text-xs text-[var(--ink-muted)]">{cap.code}</span>
+                      <h3 className="mt-2 font-serif text-2xl text-[var(--ink)]">{cap.title}</h3>
+                      <p className="mt-3 text-[15px] leading-relaxed text-[var(--ink-muted)]">
+                        {cap.summary}
+                      </p>
+                    </div>
+
+                    <div className="mt-6 flex flex-wrap gap-2 border-t border-[var(--border-hairline)] pt-5">
+                      {cap.items.map((item) => (
+                        <span
+                          key={item}
+                          className="rounded-[4px] border border-[var(--border-hairline)] px-2.5 py-1 font-mono text-xs text-[var(--ink)]"
+                        >
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </FadeIn>
+              ))}
+            </div>
+          </div>
+        </section>
 
         {/* Pull-Quote Band */}
         <PullQuoteBand />
@@ -1250,13 +1305,21 @@ export default function Portfolio() {
         {/* Selected Work & Speaking */}
         <section id="work" className="border-b border-[var(--border-hairline)] px-6 py-20">
           <div className="mx-auto max-w-6xl">
-            <FadeIn className="mb-12">
-              <p className="text-xs font-medium uppercase tracking-wider text-[var(--ink-muted)]">
-                Selected Work &amp; Speaking
-              </p>
-              <h2 className="mt-2 font-serif text-3xl tracking-tight text-[var(--ink)] md:text-4xl">
-                Research, enterprise presales, and human-centered speaking.
-              </h2>
+            <FadeIn className="mb-12 flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="text-xs font-medium uppercase tracking-wider text-[var(--ink-muted)]">
+                  Selected Work &amp; Speaking
+                </p>
+                <h2 className="mt-2 font-serif text-3xl leading-[1.1] tracking-tight text-[var(--ink)] md:text-5xl">
+                  Research, enterprise presales, and human-centered speaking.
+                </h2>
+              </div>
+              <div
+                className="flex items-center gap-2 text-xs text-[var(--ink-muted)]"
+                title="Just a quiet line-art slime passing by"
+              >
+                <LineArtSlime className="h-6 w-8 text-[var(--ink-muted)]" />
+              </div>
             </FadeIn>
 
             <div className="grid gap-6 md:grid-cols-3">
@@ -1278,7 +1341,7 @@ export default function Portfolio() {
                       </div>
 
                       <h3 className="mt-3 font-serif text-2xl text-[var(--ink)]">{item.title}</h3>
-                      <p className="mt-3 text-sm leading-relaxed text-[var(--ink-muted)]">
+                      <p className="mt-3 text-[15px] leading-relaxed text-[var(--ink-muted)]">
                         {item.summary}
                       </p>
                     </div>
@@ -1397,10 +1460,10 @@ export default function Portfolio() {
               <p className="text-xs font-medium uppercase tracking-wider text-[var(--ink-muted)]">
                 Contact
               </p>
-              <h2 className="mt-2 max-w-2xl font-serif text-3xl tracking-tight text-[var(--ink)] md:text-4xl">
+              <h2 className="mt-2 max-w-2xl font-serif text-3xl leading-[1.1] tracking-tight text-[var(--ink)] md:text-5xl">
                 Always up for a good conversation — over tea, coffee, or a quick call.
               </h2>
-              <p className="mt-4 max-w-xl text-sm leading-relaxed text-[var(--ink-muted)]">
+              <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-[var(--ink-muted)]">
                 Whether you want to talk security architecture, AI workflows, speaking
                 opportunities, or simply connect, feel free to say hello.
               </p>
@@ -1527,7 +1590,7 @@ export default function Portfolio() {
             </motion.div>
           )}
         </AnimatePresence>
-      </div>
+      </motion.div>
     </MotionConfig>
   )
 }

@@ -4,7 +4,7 @@
   --surface: #F6F1E7;
   --surface-elevated: #EFE8DA;
   --ink: #2A2620;
-  --ink-muted: #5F5B54;
+  --ink-muted: #4D4943;
   --accent: #1F4E8C;
   --on-accent: #F6F1E7;
   --accent-tint: rgba(31, 78, 140, 0.08);
@@ -17,7 +17,7 @@ html.dark {
   --surface: #16181D;
   --surface-elevated: #1C1F26;
   --ink: #ECECEA;
-  --ink-muted: #A4A8B0;
+  --ink-muted: #B8BCC4;
   --accent: #7EA8E6;
   --on-accent: #16181D;
   --accent-tint: rgba(126, 168, 230, 0.12);
