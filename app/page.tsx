@@ -4,141 +4,128 @@ import { useState, useEffect } from "react"
 import Image from "next/image"
 import { Mail, ArrowUpRight, Menu, X } from "lucide-react"
 
-import { ModeProvider, useMode } from "@/components/mode-context"
-import { useKonamiCode } from "@/hooks/use-konami-code"
-import DepartureDashboard from "@/components/departure/dashboard"
-import CommandGateway from "@/components/command-gateway"
 import Footer from "@/components/footer"
 import { TIMELINE } from "@/lib/data"
 
 const NAV_ITEMS = [
   { id: "overview", label: "Overview" },
-  { id: "capabilities", label: "Capabilities" },
+  { id: "capabilities", label: "Focus" },
   { id: "profile", label: "Profile" },
-  { id: "work", label: "Selected Work" },
+  { id: "work", label: "Work & Speaking" },
   { id: "experience", label: "Experience" },
   { id: "contact", label: "Contact" },
 ]
 
 const CAPABILITIES = [
   {
-    code: "CAP-01",
-    title: "Defensive Strategy",
+    code: "01",
+    title: "Security Presales & Architecture",
     summary:
-      "Proactive threat hunting, intelligence mapping, and SecOps architecture designed to detect adversary movement early.",
-    items: ["Threat Hunting", "SOCRadar CTI", "XDR / SIEM"],
+      "Translating enterprise risk into practical security architectures, technical PoCs, and clear executive proposals.",
+    items: ["Technical Discovery", "SOCRadar & SIEM", "Solution Design"],
   },
   {
-    code: "CAP-02",
-    title: "Governance & Risk",
+    code: "02",
+    title: "Governance & Risk Alignment",
     summary:
-      "Translating regulatory frameworks into operational controls so compliance accelerates enterprise delivery.",
-    items: ["ISO/IEC 27001:2022", "GRC & ISMS", "IT Audit"],
+      "Connecting compliance standards with day-to-day operations so security supports delivery rather than slowing it down.",
+    items: ["ISO/IEC 27001:2022", "GRC", "Risk Assessment"],
   },
   {
-    code: "CAP-03",
-    title: "AI Engineering",
+    code: "03",
+    title: "Applied AI & Explainability",
     summary:
-      "Explainable neural systems and automated pipelines built for high-stakes financial and security environments.",
-    items: ["Graph Neural Networks", "SHAP / LIME xAI", "ML Ops"],
+      "Designing transparent machine learning models where every risk score can be audited and understood by decision makers.",
+    items: ["Graph Neural Networks", "SHAP / LIME", "Python"],
   },
 ]
 
-const CASE_STUDIES = [
+const SELECTED_HIGHLIGHTS = [
   {
-    id: "CASE-01",
-    tag: "Technical Architecture · GNN + xAI",
-    title: "AWANG-AI",
+    id: "01",
+    tag: "Innovation Paper · OJK 2025",
+    title: "AWANG-AI (2nd Place National)",
     image: "/images/ojk-forum.jpg",
-    imageAlt: "Nathan Dava presenting AWANG-AI at the OJK Innovation Paper Competition forum",
+    imageAlt: "Nathan Dava presenting the AWANG-AI innovation paper at the OJK forum",
     summary:
-      "Three-phase ensemble Graph Neural Network framework paired with SHAP & LIME explainability for auditable anti-money laundering detection.",
+      "Innovation paper and prototype combining Graph Neural Networks with SHAP & LIME explainability for auditable anti-money laundering detection—awarded 2nd Place nationally by OJK.",
     metrics: [
-      { label: "Detection Precision (OJK PoC)", value: "92%", highlight: true },
-      { label: "False Positives (vs. rule-based)", value: "<5%", highlight: false },
+      { label: "Detection Precision (PoC)", value: "92%", highlight: true },
+      { label: "National Standing", value: "2nd Place", highlight: false },
     ],
-    stack: ["GNN", "Explainable AI", "RegTech"],
+    stack: ["Innovation Paper", "GNN + xAI", "OJK Bali 2025"],
   },
   {
-    id: "CASE-02",
-    tag: "National Recognition · OJK 2025",
-    title: "OJK Innovation Paper",
-    image: "/images/ojk-speaker.jpg",
-    imageAlt: "Nathan Dava speaking at the OJK Innovation Paper Competition Inspirational Story session",
+    id: "02",
+    tag: "Management Trainee · Oct 2026 – Present",
+    title: "PSI Development Program",
+    image: "/images/psi-program.jpg",
+    imageAlt: "Nathan Dava presenting during the Packet Systems Indonesia Development Program",
     summary:
-      "Awarded 2nd Place nationally at OJK Innovation Paper Competition and invited to deliver the Inspirational Story session in Bali (Aug 2025).",
+      "Presales Security Management Trainee and Scholarship Awardee at PT Packet Systems Indonesia (Logicalis), supporting enterprise security discovery and solution mapping.",
     metrics: [
-      { label: "National Standing (OJK 2025)", value: "2nd Place", highlight: false },
-      { label: "Executive Forum (Bali)", value: "Aug 2025", highlight: false },
+      { label: "Current Role", value: "Presales Security", highlight: false },
+      { label: "Program Track", value: "MT & Awardee", highlight: false },
     ],
-    stack: ["Financial RegTech", "Policy Pitch", "AML"],
+    stack: ["Packet Systems", "Security Presales", "Enterprise"],
   },
   {
-    id: "CASE-03",
-    tag: "Student Speaker · TEDx 2026",
+    id: "03",
+    tag: "Student Speaker · 2026",
     title: "TEDxTelkom University",
     image: "/images/tedx-stage.jpg",
-    imageAlt: "Nathan Dava delivering his talk on stage at TEDxTelkom University",
+    imageAlt: "Nathan Dava speaking on stage at TEDxTelkom University",
     summary:
-      "Challenging metric-driven comparison and performative success in tech culture: \"Kita lebih dari 'metrik', kita manusia — fewer performances, real presence.\"",
+      "Delivered a talk challenging metric-driven comparison in tech and campus culture: \"We are more than metrics—sometimes the answer is fewer performances and more real presence.\"",
     metrics: [
       { label: "Role (Telkom University)", value: "Speaker", highlight: false },
-      { label: "Core Thesis (2026 Talk)", value: "Human > Metric", highlight: false },
+      { label: "Core Thesis", value: "Human > Metric", highlight: false },
     ],
-    stack: ["Public Speaking", "Social Infrastructure", "Human-Centered Tech"],
+    stack: ["Public Speaking", "Tech Culture", "TEDx 2026"],
   },
 ]
 
-const MACAN_PRINCIPLES = [
+const WORKING_PRINCIPLES = [
   {
     step: "01",
-    title: "Passive Discovery",
-    detail: "Zero-friction context gathering. Map the terrain and constraints before proposing a single control.",
+    title: "Context First",
+    detail: "Understand business constraints, stakeholders, and existing infrastructure before proposing any technology.",
   },
   {
     step: "02",
-    title: "Adaptive Logic",
-    detail: "Objections and anomalies are data points. Recalibrate architecture against real operational evidence.",
+    title: "Evidence Over Hype",
+    detail: "Anchor technical recommendations in measurable risk reduction, clear trade-offs, and realistic PoC scope.",
   },
   {
     step: "03",
-    title: "Precision Strike",
-    detail: "Risk-prioritized, evidence-backed execution with no redundant tooling or decorative complexity.",
+    title: "Explainable Systems",
+    detail: "Security and AI systems only earn trust when decision makers can audit why an alert or score happened.",
   },
   {
     step: "04",
-    title: "Recursive Optimization",
-    detail: "Security is a continuous loop—tune detection, governance, and models as adversaries evolve.",
+    title: "Continuous Iteration",
+    detail: "Treat architecture, governance, and communication as living practices refined through real feedback.",
   },
 ]
 
 const FIELD_NOTES = [
   {
     context: "Presales Intern · PT. Alfa Siber Teknologi",
-    note: "Replaced intuition-led proposals with SOCRadar & Stellar Cyber intelligence, lifting technical PoC conversion.",
+    note: "Grounded client proposals in SOCRadar and Stellar Cyber intelligence, improving technical PoC clarity.",
   },
   {
     context: "Jr Product Solution · Media Telekomunikasi Mandiri",
-    note: "Bridging SD-WAN, SASE, and MDR architectures with concrete enterprise risk and latency requirements.",
+    note: "Aligned SD-WAN, SASE, and MDR architectures with concrete enterprise network and risk requirements.",
   },
   {
-    context: "Lead Researcher · AWANG-AI",
-    note: "Turned complex financial transaction graphs into regulator-ready risk explanations using GNN + SHAP/LIME.",
+    context: "OJK Innovation Forum · Bali, Aug 2025",
+    note: "Invited to share the story behind AWANG-AI—bridging academic GNN research with financial regulatory needs.",
   },
 ]
 
-function PortfolioContent() {
-  const { isRetroMode, setRetroMode } = useMode()
-  const { triggered, setTriggered } = useKonamiCode()
+export default function Portfolio() {
   const [activeSection, setActiveSection] = useState("overview")
   const [navOpen, setNavOpen] = useState(false)
-
-  useEffect(() => {
-    if (triggered) {
-      setRetroMode(true)
-      setTriggered(false)
-    }
-  }, [triggered, setRetroMode, setTriggered])
 
   useEffect(() => {
     const handleScroll = () => {
@@ -163,14 +150,8 @@ function PortfolioContent() {
     setNavOpen(false)
   }
 
-  if (isRetroMode) {
-    return <DepartureDashboard onClose={() => setRetroMode(false)} />
-  }
-
   return (
     <div className="min-h-screen bg-[#16181D] text-[#ECECEA]">
-      <CommandGateway />
-
       {/* Header */}
       <header className="sticky top-0 z-50 border-b border-[#ECECEA]/12 bg-[#16181D]">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
@@ -183,7 +164,7 @@ function PortfolioContent() {
               Nathan Dava
             </span>
             <span className="hidden text-xs text-[#A4A8B0] sm:inline">
-              / Security &amp; AI Architect
+              / Presales Security &amp; AI
             </span>
           </button>
 
@@ -244,17 +225,17 @@ function PortfolioContent() {
         <div className="mx-auto max-w-6xl">
           <div className="mb-8 inline-flex items-center gap-2.5 text-xs text-[#8CC1B0]">
             <span className="inline-block h-2 w-2 rounded-[2px] bg-[#8CC1B0]" aria-hidden="true" />
-            <span>Open for strategic collaboration · Jakarta, ID</span>
+            <span>Open to collaboration · Jakarta, Indonesia</span>
           </div>
 
           <h1 className="max-w-4xl font-serif text-4xl leading-[1.08] tracking-tight text-[#ECECEA] sm:text-5xl md:text-6xl">
-            Turning cyber risk and AI complexity into measurable enterprise resilience.
+            Bridging enterprise security, applied AI, and clear human communication.
           </h1>
 
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#A4A8B0] md:text-lg">
-            Nathan Dava Arkananta — Presales Security (PSI Development Program, Packet Systems
-            Indonesia), Management Trainee &amp; Scholarship Awardee bridging defensive engineering,
-            governance, and AI architecture.
+            Nathan Dava Arkananta — Presales Security (PSI Development Program, PT Packet Systems
+            Indonesia). Management Trainee and Scholarship Awardee focused on turning complex
+            technical architectures into practical business outcomes.
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-4">
@@ -263,7 +244,7 @@ function PortfolioContent() {
               className="inline-flex items-center gap-2 rounded-[6px] bg-[#7EA8E6] px-5 py-3 text-sm font-medium text-[#16181D] transition-opacity hover:opacity-90"
             >
               <Mail className="h-4 w-4" />
-              Send Transmission
+              Get in Touch
             </a>
             <a
               href="https://linkedin.com/in/nathandava"
@@ -281,15 +262,13 @@ function PortfolioContent() {
       {/* Capabilities */}
       <section id="capabilities" className="border-b border-[#ECECEA]/12 px-6 py-20">
         <div className="mx-auto max-w-6xl">
-          <div className="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end">
-            <div>
-              <p className="text-xs font-medium uppercase tracking-wider text-[#A4A8B0]">
-                Core Capabilities
-              </p>
-              <h2 className="mt-2 font-serif text-3xl tracking-tight text-[#ECECEA] md:text-4xl">
-                Three disciplines bridge technical depth and executive strategy.
-              </h2>
-            </div>
+          <div className="mb-12">
+            <p className="text-xs font-medium uppercase tracking-wider text-[#A4A8B0]">
+              Areas of Focus
+            </p>
+            <h2 className="mt-2 font-serif text-3xl tracking-tight text-[#ECECEA] md:text-4xl">
+              Three disciplines connecting technical depth with business context.
+            </h2>
           </div>
 
           <div className="grid gap-6 md:grid-cols-3">
@@ -338,7 +317,7 @@ function PortfolioContent() {
                 <span className="text-right text-[#ECECEA]">Presales Security (PSI DP)</span>
               </div>
               <div className="flex justify-between gap-2">
-                <span className="text-[#A4A8B0]">Program</span>
+                <span className="text-[#A4A8B0]">Track</span>
                 <span className="text-right text-[#8CC1B0]">MT &amp; Scholarship Awardee</span>
               </div>
             </div>
@@ -347,43 +326,43 @@ function PortfolioContent() {
           <div>
             <p className="text-xs font-medium uppercase tracking-wider text-[#A4A8B0]">Profile</p>
             <h2 className="mt-2 font-serif text-3xl tracking-tight text-[#ECECEA] md:text-4xl">
-              Architecting systems that hunt the signal in the noise.
+              Engineering clarity between technical depth and real-world context.
             </h2>
 
             <div className="mt-6 space-y-4 border-l-2 border-[#ECECEA]/20 pl-5 text-base leading-relaxed text-[#A4A8B0]">
               <p>
-                Operating at the convergence of{" "}
-                <span className="text-[#ECECEA]">Business Strategy</span>,{" "}
-                <span className="text-[#ECECEA]">Technical Innovation</span>, and{" "}
-                <span className="text-[#ECECEA]">Cyber Resilience</span>.
+                Trained in Informatics at Telkom University, my work sits at the intersection of{" "}
+                <span className="text-[#ECECEA]">Security Presales</span>,{" "}
+                <span className="text-[#ECECEA]">Applied AI</span>, and{" "}
+                <span className="text-[#ECECEA]">Enterprise Solution Design</span>.
               </p>
               <p>
-                Guided by the <span className="text-[#ECECEA]">Macan Philosophy</span>: Silent
-                Observation, Adaptive Strategy, and Decisive Execution. From boardroom solution
-                pitching to deploying explainable neural networks, the objective is consistent—turn
-                security from a cost center into a measurable competitive advantage.
+                Whether presenting fraud-detection research to financial regulators, speaking on a
+                TEDx stage about human connection beyond metrics, or scoping security architectures
+                in the PSI Development Program at PT Packet Systems Indonesia, my focus stays the
+                same: listen carefully, design clearly, and solve problems that matter.
               </p>
             </div>
 
             <div className="mt-8 grid gap-4 sm:grid-cols-3">
               <div className="rounded-[6px] border border-[#ECECEA]/12 bg-[#1C1F26] p-4">
-                <div className="text-xs text-[#A4A8B0]">Base of Operations</div>
+                <div className="text-xs text-[#A4A8B0]">Location</div>
                 <div className="mt-1 font-mono text-sm text-[#ECECEA]">Jakarta, ID</div>
               </div>
               <div className="rounded-[6px] border border-[#ECECEA]/12 bg-[#1C1F26] p-4">
-                <div className="text-xs text-[#A4A8B0]">Core Arsenal</div>
+                <div className="text-xs text-[#A4A8B0]">Technical Stack</div>
                 <div className="mt-1 font-mono text-sm text-[#ECECEA]">Python · PyTorch · Cloud</div>
               </div>
               <div className="rounded-[6px] border border-[#ECECEA]/12 bg-[#1C1F26] p-4">
-                <div className="text-xs text-[#A4A8B0]">Strategic Focus</div>
-                <div className="mt-1 font-mono text-sm text-[#ECECEA]">Presales &amp; Architecture</div>
+                <div className="text-xs text-[#A4A8B0]">Current Focus</div>
+                <div className="mt-1 text-sm text-[#ECECEA]">Security Presales &amp; Architecture</div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Selected Work */}
+      {/* Selected Work & Speaking */}
       <section id="work" className="border-b border-[#ECECEA]/12 px-6 py-20">
         <div className="mx-auto max-w-6xl">
           <div className="mb-12">
@@ -391,38 +370,38 @@ function PortfolioContent() {
               Selected Work &amp; Speaking
             </p>
             <h2 className="mt-2 font-serif text-3xl tracking-tight text-[#ECECEA] md:text-4xl">
-              AI research, national regulatory recognition, and human-centered speaking.
+              Research, enterprise presales, and human-centered speaking.
             </h2>
           </div>
 
           <div className="grid gap-6 md:grid-cols-3">
-            {CASE_STUDIES.map((project) => (
+            {SELECTED_HIGHLIGHTS.map((item) => (
               <article
-                key={project.id}
+                key={item.id}
                 className="flex flex-col justify-between rounded-[8px] border border-[#ECECEA]/12 bg-[#1C1F26] p-6"
               >
                 <div>
                   <div className="relative mb-5 aspect-[4/3] w-full overflow-hidden rounded-[6px] border border-[#ECECEA]/10">
                     <Image
-                      src={project.image}
-                      alt={project.imageAlt}
+                      src={item.image}
+                      alt={item.imageAlt}
                       fill
                       className="object-cover object-center"
                     />
                   </div>
 
                   <div className="flex items-center justify-between gap-2 text-xs text-[#A4A8B0]">
-                    <span className="font-mono">{project.id}</span>
-                    <span>{project.tag}</span>
+                    <span className="font-mono">{item.id}</span>
+                    <span>{item.tag}</span>
                   </div>
 
-                  <h3 className="mt-3 font-serif text-2xl text-[#ECECEA]">{project.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#A4A8B0]">{project.summary}</p>
+                  <h3 className="mt-3 font-serif text-2xl text-[#ECECEA]">{item.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-[#A4A8B0]">{item.summary}</p>
                 </div>
 
                 <div className="mt-6">
                   <div className="grid grid-cols-2 gap-4 border-y border-[#ECECEA]/10 py-4">
-                    {project.metrics.map((metric) => (
+                    {item.metrics.map((metric) => (
                       <div key={metric.label}>
                         <div
                           className={`font-serif text-2xl ${
@@ -437,7 +416,7 @@ function PortfolioContent() {
                   </div>
 
                   <div className="mt-4 flex flex-wrap gap-2">
-                    {project.stack.map((tech) => (
+                    {item.stack.map((tech) => (
                       <span
                         key={tech}
                         className="rounded-[4px] border border-[#ECECEA]/10 px-2 py-0.5 font-mono text-xs text-[#A4A8B0]"
@@ -453,20 +432,20 @@ function PortfolioContent() {
         </div>
       </section>
 
-      {/* Protocol & Experience */}
+      {/* How I Work & Experience */}
       <section id="experience" className="border-b border-[#ECECEA]/12 px-6 py-20">
         <div className="mx-auto grid max-w-6xl gap-16 lg:grid-cols-2">
-          {/* Left: Macan Protocol */}
+          {/* Left: How I Work */}
           <div>
             <p className="text-xs font-medium uppercase tracking-wider text-[#A4A8B0]">
-              Operating Principles
+              How I Work
             </p>
             <h2 className="mt-2 font-serif text-3xl tracking-tight text-[#ECECEA]">
-              Silent observation before decisive execution.
+              Listen carefully before designing the solution.
             </h2>
 
             <div className="mt-8 divide-y divide-[#ECECEA]/12 border-y border-[#ECECEA]/12">
-              {MACAN_PRINCIPLES.map((item) => (
+              {WORKING_PRINCIPLES.map((item) => (
                 <div key={item.step} className="grid grid-cols-[40px_1fr] gap-4 py-5">
                   <span className="font-mono text-xs text-[#A4A8B0]">{item.step}</span>
                   <div>
@@ -499,31 +478,10 @@ function PortfolioContent() {
               Experience &amp; Milestones
             </p>
             <h2 className="mt-2 font-serif text-3xl tracking-tight text-[#ECECEA]">
-              Track record across threat intelligence, research, and presales.
+              Track record across presales, research, and security engineering.
             </h2>
 
-            <div className="mt-8 rounded-[8px] border border-[#ECECEA]/12 bg-[#1C1F26] p-4">
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[6px] border border-[#ECECEA]/10">
-                <Image
-                  src="/images/psi-program.jpg"
-                  alt="Nathan Dava presenting during the Packet Systems Indonesia Development Program"
-                  fill
-                  className="object-cover object-center"
-                />
-              </div>
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-                <span className="font-medium text-[#ECECEA]">
-                  Presales Security — PSI Development Program
-                </span>
-                <span className="text-[#8CC1B0]">Oct 2026 – Present</span>
-              </div>
-              <p className="mt-1 text-xs text-[#A4A8B0]">
-                Management Trainee &amp; Packet Systems Scholarship Awardee · PT Packet Systems
-                Indonesia (Logicalis)
-              </p>
-            </div>
-
-            <div className="mt-6 divide-y divide-[#ECECEA]/12 border-y border-[#ECECEA]/12">
+            <div className="mt-8 divide-y divide-[#ECECEA]/12 border-y border-[#ECECEA]/12">
               {TIMELINE.map((item, idx) => (
                 <div key={`${item.role}-${idx}`} className="py-5">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -544,7 +502,7 @@ function PortfolioContent() {
         <div className="mx-auto max-w-6xl">
           <p className="text-xs font-medium uppercase tracking-wider text-[#A4A8B0]">Contact</p>
           <h2 className="mt-2 max-w-2xl font-serif text-3xl tracking-tight text-[#ECECEA] md:text-4xl">
-            Open channel for security architecture, AI systems, and strategic presales.
+            Open for conversations on security architecture, presales, and speaking.
           </h2>
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <a
@@ -569,13 +527,5 @@ function PortfolioContent() {
 
       <Footer />
     </div>
-  )
-}
-
-export default function Portfolio() {
-  return (
-    <ModeProvider>
-      <PortfolioContent />
-    </ModeProvider>
   )
 }
