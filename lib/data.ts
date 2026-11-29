@@ -83,9 +83,9 @@ export const TIMELINE = [
       "Leading network forensics research and developing standardized cybersecurity protocols for the laboratory.",
   },
   {
-    year: "2024",
+    year: "2025",
     role: "Lead Researcher",
-    company: "OJK Innovation",
+    company: "OJK Innovation (Jakarta)",
     description:
       "Award-winning development of AWANG-AI, integrating GNN and Explainable AI for financial fraud detection.",
   },

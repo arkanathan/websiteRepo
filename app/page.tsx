@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react"
 import Image from "next/image"
-import { Mail, ArrowUpRight, Menu, X } from "lucide-react"
+import { Mail, ArrowUpRight, Menu, X, ChevronLeft, ChevronRight } from "lucide-react"
 
 import Footer from "@/components/footer"
 import { TIMELINE } from "@/lib/data"
@@ -43,24 +43,48 @@ const CAPABILITIES = [
 const SELECTED_HIGHLIGHTS = [
   {
     id: "01",
-    tag: "Innovation Paper · OJK 2025",
+    tag: "Innovation Paper · OJK Jakarta 2025",
     title: "AWANG-AI (2nd Place National)",
-    image: "/images/ojk-forum.jpg",
-    imageAlt: "Nathan Dava presenting the AWANG-AI innovation paper at the OJK forum",
+    images: [
+      {
+        src: "/images/ojk-forum.jpg",
+        alt: "Nathan Dava presenting the AWANG-AI innovation paper at OJK Jakarta",
+      },
+      {
+        src: "/images/ojk-speaker.jpg",
+        alt: "Nathan Dava speaking during the OJK Innovation Paper Competition session",
+      },
+      {
+        src: "/images/ojk-team.jpg",
+        alt: "Finalists and colleagues at OJK Innovation Paper Competition 2025 in Jakarta",
+      },
+    ],
     summary:
-      "Innovation paper and prototype combining Graph Neural Networks with SHAP & LIME explainability for auditable anti-money laundering detection—awarded 2nd Place nationally by OJK.",
+      "Innovation paper and prototype combining Graph Neural Networks with SHAP & LIME explainability for auditable anti-money laundering detection—awarded 2nd Place nationally by OJK in Jakarta.",
     metrics: [
       { label: "Detection Precision (PoC)", value: "92%", highlight: true },
       { label: "National Standing", value: "2nd Place", highlight: false },
     ],
-    stack: ["Innovation Paper", "GNN + xAI", "OJK Bali 2025"],
+    stack: ["Innovation Paper", "GNN + xAI", "OJK Jakarta 2025"],
   },
   {
     id: "02",
     tag: "Management Trainee · Oct 2026 – Present",
     title: "PSI Development Program",
-    image: "/images/psi-program.jpg",
-    imageAlt: "Nathan Dava presenting during the Packet Systems Indonesia Development Program",
+    images: [
+      {
+        src: "/images/psi-program.jpg",
+        alt: "Nathan Dava presenting during the Packet Systems Indonesia Development Program",
+      },
+      {
+        src: "/images/psi-discussion.jpg",
+        alt: "Small-group technical discussion during PSI Development Program",
+      },
+      {
+        src: "/images/psi-townhall.jpg",
+        alt: "PSI Development Program cohort session at PT Packet Systems Indonesia",
+      },
+    ],
     summary:
       "Presales Security Management Trainee and Scholarship Awardee at PT Packet Systems Indonesia (Logicalis), supporting enterprise security discovery and solution mapping.",
     metrics: [
@@ -73,8 +97,20 @@ const SELECTED_HIGHLIGHTS = [
     id: "03",
     tag: "Student Speaker · 2026",
     title: "TEDxTelkom University",
-    image: "/images/tedx-stage.jpg",
-    imageAlt: "Nathan Dava speaking on stage at TEDxTelkom University",
+    images: [
+      {
+        src: "/images/tedx-stage.jpg",
+        alt: "Nathan Dava speaking on stage at TEDxTelkom University",
+      },
+      {
+        src: "/images/tedx-mic.jpg",
+        alt: "Nathan Dava delivering his talk at TEDxTelkom University",
+      },
+      {
+        src: "/images/tedx-sign.jpg",
+        alt: "Speakers and organizing team at TEDxTelkom University",
+      },
+    ],
     summary:
       "Delivered a talk challenging metric-driven comparison in tech and campus culture: \"We are more than metrics—sometimes the answer is fewer performances and more real presence.\"",
     metrics: [
@@ -118,10 +154,80 @@ const FIELD_NOTES = [
     note: "Aligned SD-WAN, SASE, and MDR architectures with concrete enterprise network and risk requirements.",
   },
   {
-    context: "OJK Innovation Forum · Bali, Aug 2025",
+    context: "OJK Innovation Forum · Jakarta, Aug 2025",
     note: "Invited to share the story behind AWANG-AI—bridging academic GNN research with financial regulatory needs.",
   },
 ]
+
+function CardPhotoCarousel({
+  images,
+  title,
+}: {
+  images: { src: string; alt: string }[]
+  title: string
+}) {
+  const [index, setIndex] = useState(0)
+  const total = images.length
+  const current = images[index]
+
+  const prev = () => setIndex((i) => (i - 1 + total) % total)
+  const next = () => setIndex((i) => (i + 1) % total)
+
+  return (
+    <div className="mb-5">
+      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[6px] border border-[#ECECEA]/10 bg-[#16181D]">
+        <Image
+          src={current.src}
+          alt={current.alt}
+          fill
+          className="object-cover object-center"
+        />
+
+        {total > 1 && (
+          <div className="absolute inset-x-2 bottom-2 flex items-center justify-between">
+            <span className="rounded-[4px] border border-[#ECECEA]/15 bg-[#16181D]/85 px-2 py-0.5 font-mono text-xs text-[#ECECEA]">
+              {index + 1}/{total}
+            </span>
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
+                onClick={prev}
+                aria-label={`Previous photo for ${title}`}
+                className="rounded-[4px] border border-[#ECECEA]/15 bg-[#16181D]/85 p-1.5 text-[#ECECEA] transition-colors hover:border-[#7EA8E6] hover:text-[#7EA8E6]"
+              >
+                <ChevronLeft className="h-3.5 w-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={next}
+                aria-label={`Next photo for ${title}`}
+                className="rounded-[4px] border border-[#ECECEA]/15 bg-[#16181D]/85 p-1.5 text-[#ECECEA] transition-colors hover:border-[#7EA8E6] hover:text-[#7EA8E6]"
+              >
+                <ChevronRight className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {total > 1 && (
+        <div className="mt-2 grid grid-cols-3 gap-1.5">
+          {images.map((img, i) => (
+            <button
+              key={img.src}
+              type="button"
+              onClick={() => setIndex(i)}
+              aria-label={`View photo ${i + 1} for ${title}`}
+              className={`h-[2px] w-full transition-colors ${
+                i === index ? "bg-[#7EA8E6]" : "bg-[#ECECEA]/15 hover:bg-[#ECECEA]/35"
+              }`}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
 
 export default function Portfolio() {
   const [activeSection, setActiveSection] = useState("overview")
@@ -381,14 +487,7 @@ export default function Portfolio() {
                 className="flex flex-col justify-between rounded-[8px] border border-[#ECECEA]/12 bg-[#1C1F26] p-6"
               >
                 <div>
-                  <div className="relative mb-5 aspect-[4/3] w-full overflow-hidden rounded-[6px] border border-[#ECECEA]/10">
-                    <Image
-                      src={item.image}
-                      alt={item.imageAlt}
-                      fill
-                      className="object-cover object-center"
-                    />
-                  </div>
+                  <CardPhotoCarousel images={item.images} title={item.title} />
 
                   <div className="flex items-center justify-between gap-2 text-xs text-[#A4A8B0]">
                     <span className="font-mono">{item.id}</span>
