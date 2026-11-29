@@ -59,7 +59,7 @@ export const TIMELINE = [
     role: "Presales Security — PSI Development Program",
     company: "PT Packet Systems Indonesia (Logicalis)",
     description:
-      "Management Trainee & Packet Systems Scholarship Awardee. Designing enterprise security architectures, technical presales discovery, and executive solution presentations.",
+      "Architect of Change, Management Trainee & Scholarship Awardee. Designing enterprise security architectures, technical presales discovery, and executive solution presentations.",
   },
   {
     year: "2025",

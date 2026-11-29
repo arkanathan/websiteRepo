@@ -1,8 +1,8 @@
 "use client"
 
-import { useState, useEffect, type ReactNode } from "react"
+import { useState, useEffect, useRef, type ReactNode } from "react"
 import Image from "next/image"
-import { motion, AnimatePresence, MotionConfig } from "framer-motion"
+import { motion, AnimatePresence, MotionConfig, useScroll, useTransform } from "framer-motion"
 import {
   Mail,
   ArrowUpRight,
@@ -97,10 +97,10 @@ const SELECTED_HIGHLIGHTS = [
       },
     ],
     summary:
-      "Presales Security Management Trainee and Scholarship Awardee at PT Packet Systems Indonesia (Logicalis), supporting enterprise security discovery and solution mapping.",
+      "Presales Security, Architect of Change, and Scholarship Awardee at PT Packet Systems Indonesia (Logicalis), supporting enterprise security discovery and solution mapping.",
     metrics: [
-      { label: "Current Role", value: "Presales Security", highlight: false },
-      { label: "Program Track", value: "MT & Awardee", highlight: false },
+      { label: "Current Role", value: "Architect of Change", highlight: false },
+      { label: "Program Track", value: "Presales Security", highlight: false },
     ],
     stack: ["Packet Systems", "Security Presales", "Enterprise"],
   },
@@ -457,7 +457,7 @@ function CardPhotoCarousel({
                 src={current.src}
                 alt={current.alt}
                 fill
-                className="object-cover object-center"
+                className="object-cover object-center transition-transform duration-500 ease-out group-hover/img:scale-[1.03]"
               />
             </motion.div>
           </AnimatePresence>
@@ -517,6 +517,33 @@ function CardPhotoCarousel({
         </div>
       )}
     </div>
+  )
+}
+
+function PullQuoteBand() {
+  const ref = useRef<HTMLElement>(null)
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  })
+  const y = useTransform(scrollYProgress, [0, 1], [18, -18])
+  const opacity = useTransform(scrollYProgress, [0, 0.25, 0.75, 1], [0.4, 1, 1, 0.4])
+
+  return (
+    <section
+      ref={ref}
+      className="border-b border-[var(--border-hairline)] bg-[var(--surface-elevated)] px-6 py-20 md:py-28 transition-colors duration-200"
+    >
+      <motion.div style={{ y, opacity }} className="mx-auto max-w-4xl text-center">
+        <p className="font-serif text-2xl leading-[1.3] tracking-tight text-[var(--ink)] sm:text-3xl md:text-4xl">
+          “Good architecture—and honest speaking—starts when we stop performing behind metrics and
+          design for the people actually using the system.”
+        </p>
+        <p className="mt-5 font-mono text-xs uppercase tracking-wider text-[var(--ink-muted)]">
+          Field Observation · Security Presales &amp; TEDxTelkom University
+        </p>
+      </motion.div>
+    </section>
   )
 }
 
@@ -609,13 +636,20 @@ export default function Portfolio() {
                       key={item.id}
                       type="button"
                       onClick={() => scrollToSection(item.id)}
-                      className={`rounded-[6px] px-3 py-1.5 text-xs font-medium transition-colors ${
+                      className={`relative rounded-[6px] px-3 py-1.5 text-xs font-medium transition-colors ${
                         isActive
-                          ? "bg-[var(--accent-tint)] text-[var(--accent)]"
+                          ? "text-[var(--accent)]"
                           : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
                       }`}
                     >
-                      {item.label}
+                      {isActive && (
+                        <motion.span
+                          layoutId="navActiveBg"
+                          transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                          className="absolute inset-0 rounded-[6px] bg-[var(--accent-tint)]"
+                        />
+                      )}
+                      <span className="relative z-10">{item.label}</span>
                     </button>
                   )
                 })}
@@ -687,13 +721,13 @@ export default function Portfolio() {
               </div>
 
               <h1 className="font-serif text-4xl leading-[1.08] tracking-tight text-[var(--ink)] sm:text-5xl md:text-6xl">
-                Bridging enterprise security, applied AI, and clear human communication.
+                Architecting enterprise security, applied AI, and honest dialogue on stage.
               </h1>
 
               <p className="mt-6 max-w-xl text-base leading-relaxed text-[var(--ink-muted)] md:text-lg">
-                Nathan Dava Arkananta — Presales Security (PSI Development Program, PT Packet Systems
-                Indonesia). Management Trainee and Scholarship Awardee focused on turning complex
-                technical architectures into practical business outcomes.
+                Nathan Dava Arkananta — Currently Architect of Change (Presales Security, PSI
+                Development Program) at PT Packet Systems Indonesia (Logicalis), and TEDxTelkom
+                University Speaker translating technical complexity into grounded observations.
               </p>
 
               <div className="mt-10 flex flex-wrap items-center gap-4">
@@ -781,11 +815,11 @@ export default function Portfolio() {
               <div className="mt-4 space-y-2 border-t border-[var(--border-hairline)] pt-4 text-xs">
                 <div className="flex justify-between gap-2">
                   <span className="text-[var(--ink-muted)]">Current</span>
-                  <span className="text-right text-[var(--ink)]">Presales Security (PSI DP)</span>
+                  <span className="text-right text-[var(--ink)]">Architect of Change · PSI</span>
                 </div>
                 <div className="flex justify-between gap-2">
-                  <span className="text-[var(--ink-muted)]">Track</span>
-                  <span className="text-right text-[var(--sage)]">MT &amp; Scholarship Awardee</span>
+                  <span className="text-[var(--ink-muted)]">Role</span>
+                  <span className="text-right text-[var(--sage)]">Presales Security &amp; Speaker</span>
                 </div>
               </div>
             </div>
@@ -830,6 +864,9 @@ export default function Portfolio() {
             </div>
           </div>
         </section>
+
+        {/* Pull-Quote Band */}
+        <PullQuoteBand />
 
         {/* Selected Work & Speaking */}
         <section id="work" className="border-b border-[var(--border-hairline)] px-6 py-20">
